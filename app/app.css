@@ -1,0 +1,304 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Class-based dark mode: `dark:` utilities apply under a `.dark` ancestor
+   instead of `prefers-color-scheme`, so the site can be forced into dark
+   mode (see `<html class="dark">` in root.tsx) regardless of OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  /* Used by the Core Disciplines and Industries sections to match the Stitch reference. */
+  --font-hanken: 'Hanken Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-label: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Brand ramp. Rebuilt from the new brand palette's "sky" color
+     (public/assets/README.md — #6CD7E3, hue ~186deg, sat 68%). Sky's literal
+     hex lands closest to step 400; the rest is interpolated at the same
+     hue/saturation, varying only lightness, so the ramp stays smooth. */
+  --color-brand-50: #eefafc;
+  --color-brand-100: #d4f3f7;
+  --color-brand-200: #b6ebf1;
+  --color-brand-300: #94e2eb;
+  --color-brand-400: #69d6e2;
+  --color-brand-500: #3ccada;
+  --color-brand-600: #26b5c5;
+  --color-brand-700: #1f96a3;
+  --color-brand-800: #197a85;
+  --color-brand-900: #145e67;
+  --color-brand-950: #0e4349;
+
+  /* Gris texto — the new palette's dedicated body-copy color. Static rather
+     than :root-reactive because the sections that use it force their own
+     light background regardless of the site's forced-dark class below. */
+  --color-charcoal: #2c2c2a;
+
+  /* Neutral UI ramp, rebuilt from the new palette's "core" (near-white,
+     #EEFBFF) and "ink" (near-black, #131922) anchors — exact at 50/950.
+     Middle steps use a low, constant 12% saturation rather than blending
+     core's raw HSL saturation (100% — an artifact of it being so light):
+     interpolating that down linearly put vivid blue in the *middle* of the
+     ramp instead of gray. Hue (~205deg) is the core/ink-anchor average. */
+  --color-ink-50: #eefbff;
+  --color-ink-100: #e2e6e9;
+  --color-ink-200: #ced5d9;
+  --color-ink-300: #b8c1c7;
+  --color-ink-400: #9ba8b0;
+  --color-ink-500: #7d8d99;
+  --color-ink-600: #677883;
+  --color-ink-700: #55636d;
+  --color-ink-800: #465159;
+  --color-ink-900: #363e45;
+  --color-ink-950: #131922;
+
+  /* Hero-only palette lifted from the Stitch reference. Fixed values, not
+     theme-reactive: the hero forces this look regardless of light/dark mode.
+     Kept in sync with brand-700/brand-50 by hand (see app/root.tsx's
+     theme-color meta tag for the same convention). */
+  --color-primary-container: #1f96a3;
+  --color-on-primary-container: #eefafc;
+
+  /* Sage ramp. Secondary palette for the teal-themed Work section only —
+     kept separate from `brand` so Work stays untouched by the site-wide
+     repalette. 100-900 are the literal hex values already in use there,
+     ordered by lightness; only 50 and 950 are extrapolated endpoints. */
+  --color-sage-50: #f8faf9;
+  --color-sage-100: #eef3f1;
+  --color-sage-200: #dde8e4;
+  --color-sage-300: #8fe4e0;
+  --color-sage-400: #6fa88d;
+  --color-sage-500: #22d3d0;
+  --color-sage-600: #67716f;
+  --color-sage-700: #1c8c86;
+  --color-sage-800: #146560;
+  --color-sage-900: #263437;
+  --color-sage-950: #182225;
+
+  /* Single-value accent for error/destructive states inside the sage-themed
+     sections — a different hue entirely, not part of the ramp above. */
+  --color-danger: #c0533a;
+
+  /* Single-value muted neutral for inactive states in sage-themed sections —
+     doesn't map cleanly onto either the sage or ink ramps. */
+  --color-neutral-muted: #a9b4b1;
+
+  /* Flame accent — the hero's primary CTA and the ethos pillars/connector
+     line want real orange (see hero.tsx, ethos.tsx), but `secondary` became
+     lilac in the brand repalette. Kept as its own ramp rather than folded
+     into `secondary` so that ramp's other consumers (nav CTA, dark-mode
+     ring/accent, icon grid) stay untouched. */
+  --color-flame-300: #fdba74;
+  --color-flame-400: #fb923c;
+  --color-flame-500: #f97316;
+  --color-flame-700: #c2410c;
+
+  /* Secondary ramp, rebuilt from the new brand palette's "lilac"
+     (#BDBCFD, hue ~241deg). Literal lilac lands closest to step 200.
+     Saturation is capped to 68% (matching brand/tertiary's magnitude)
+     instead of lilac's raw 94% — at 94%, the dark steps (600-950) turned
+     neon indigo instead of a deep muted lilac/violet. */
+  --color-secondary-50: #eeeefc;
+  --color-secondary-100: #d5d4f7;
+  --color-secondary-200: #b7b6f1;
+  --color-secondary-300: #9594eb;
+  --color-secondary-400: #6b69e2;
+  --color-secondary-500: #3f3cda;
+  --color-secondary-600: #2826c5;
+  --color-secondary-700: #211fa3;
+  --color-secondary-800: #1b1985;
+  --color-secondary-900: #151467;
+  --color-secondary-950: #0f0e49;
+
+  /* Tertiary ramp, the new brand palette's third accent — "mint"
+     (#98E9BE, hue ~148deg, sat 65%). Alternates with brand/secondary in the
+     services/industries icon grid so all three living colors get real
+     weight instead of two. Literal mint lands closest to step 300. */
+  --color-tertiary-50: #eefbf4;
+  --color-tertiary-100: #d5f6e4;
+  --color-tertiary-200: #b8f0d2;
+  --color-tertiary-300: #96e9bd;
+  --color-tertiary-400: #6ce0a2;
+  --color-tertiary-500: #40d686;
+  --color-tertiary-600: #29c171;
+  --color-tertiary-700: #22a05d;
+  --color-tertiary-800: #1c824c;
+  --color-tertiary-900: #16653b;
+  --color-tertiary-950: #0f472a;
+}
+
+:root {
+  --background: var(--color-white);
+  --foreground: var(--color-ink-900);
+  --surface: var(--color-ink-50);
+  --surface-foreground: var(--color-ink-900);
+  --muted-foreground: var(--color-ink-600);
+  --border: var(--color-ink-200);
+  --primary: var(--color-brand-700);
+  --primary-foreground: var(--color-white);
+  --primary-hover: var(--color-brand-800);
+  --accent: var(--color-brand-600);
+  --ring: var(--color-brand-700);
+}
+
+/* Class-based, not media-query-based: `root.tsx` puts `dark` on `<html>`
+   unconditionally, so the site ships dark by default with no toggle yet. */
+.dark {
+  --background: var(--color-ink-950);
+  --foreground: var(--color-ink-100);
+  --surface: var(--color-ink-900);
+  --surface-foreground: var(--color-ink-100);
+  /* ink-500 is 4.16:1 on ink-950 and fails AA, so muted steps up to 400. */
+  --muted-foreground: var(--color-ink-400);
+  --border: var(--color-ink-800);
+  --primary: var(--color-brand-300);
+  --primary-foreground: var(--color-ink-950);
+  --primary-hover: var(--color-brand-200);
+  /* Secondary orange reads as the "alive" accent against a near-black
+     surface — used for focus rings and the card glow, echoing the Raycast
+     reference. */
+  --accent: var(--color-secondary-500);
+  --ring: var(--color-secondary-500);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-ring: var(--ring);
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.13) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-5%, 6%, 0) scale(1.25);
+  }
+}
+
+@keyframes hero-dot-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    /* Multiple of dot-grid's 24px tile so the pan loops with no visible seam. */
+    background-position: 72px 72px;
+  }
+}
+
+@keyframes hero-loader-veil {
+  0%,
+  60% {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes hero-loader-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Soft brand-colored blobs drifting slowly behind the hero text — replaces
+   the static photo with something that feels alive without competing with
+   the copy on top of it. */
+@utility hero-gradient {
+  background-image:
+    radial-gradient(circle at 20% 25%, var(--color-brand-400) 0%, transparent 55%),
+    radial-gradient(circle at 80% 20%, var(--color-secondary-500) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, var(--color-brand-800) 0%, transparent 60%);
+  animation: hero-drift 12s ease-in-out infinite;
+}
+
+@utility hero-dot-pan {
+  animation: hero-dot-drift 14s linear infinite;
+}
+
+/* Fullscreen veil over the hero, in the same solid color as the section
+   background, that reveals the hero once the dots finish their sequence. */
+@utility hero-loader {
+  animation: hero-loader-veil 1.6s ease-in-out forwards;
+}
+
+@utility hero-loader-dot {
+  animation: hero-loader-pulse 1.1s ease-in-out infinite;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Anchored sections must clear the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::after,
+    ::before {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

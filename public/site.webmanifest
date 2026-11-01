@@ -1,0 +1,16 @@
+{
+  "name": "Hibusoft",
+  "short_name": "Hibusoft",
+  "icons": [
+    {
+      "src": "/assets/png/hibusoft-favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#1a62a9",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/"
+}

@@ -1,0 +1,4 @@
+app/paraglide
+build
+.react-router
+pnpm-lock.yaml
