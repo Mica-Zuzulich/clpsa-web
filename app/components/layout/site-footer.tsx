@@ -1,103 +1,89 @@
+import { Mail, Phone } from 'lucide-react';
+import { Link, useLocation } from 'react-router';
+
 import { Container } from '~/components/layout/container';
 import { Logo } from '~/components/layout/logo';
-import { env } from '~/lib/env';
-import { cn } from '~/lib/utils';
+import { NAV_ITEMS } from '~/components/layout/nav-items';
+import { SocialIcons } from '~/components/layout/social-icons';
+import { env, hasContactEmail, hasContactPhone } from '~/lib/env';
+import { localeFromPathname, localizePath } from '~/lib/i18n/runtime';
 import { m } from '~/paraglide/messages';
 
-const EXPERTISE_LINKS = [
-  { href: '#services', label: () => m.service_web_title() },
-  { href: '#services', label: () => m.service_mobile_title() },
-  { href: '#services', label: () => m.service_cloud_title() },
-  { href: '#services', label: () => m.service_backend_title() },
-] as const;
+const HEADING = 'font-display text-[13px] font-bold tracking-[0.2em] text-brand-500 uppercase';
+const TEXT = 'text-sm leading-relaxed text-white/75';
+const LINK = 'transition-colors hover:text-brand-400';
 
-const COMPANY_LINKS = [
-  { href: '#work', label: () => m.nav_work() },
-  { href: '#about', label: () => m.nav_about() },
-  { href: '#contact', label: () => m.nav_contact() },
-] as const;
-
-// Orange as a pointed detail here (client feedback: the section-wide orange
-// gradient read as too much) — the footer background stays the brand dark
-// it had before this rebalancing pass.
-const FOOTER_HEADING_CLASSES = 'text-sm font-semibold tracking-widest text-secondary-100 uppercase';
-const FOOTER_LINK_CLASSES = 'text-white/60 transition-colors hover:text-white';
-
+/** Cuatro columnas sobre azul marino y copyright centrado (como la referencia). */
 export function SiteFooter() {
+  const locale = localeFromPathname(useLocation().pathname);
+
   return (
-    <footer className="relative overflow-hidden bg-brand-800">
-      {/* gradient hairline on top, a "seam" with the rest of the site */}
-      <div
-        aria-hidden
-        className="h-1 w-full"
-        style={{
-          background:
-            'linear-gradient(90deg, var(--color-brand-400), var(--color-brand-500), var(--color-brand-400))',
-        }}
-      />
-
-      {/* subtle background glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          background:
-            'radial-gradient(ellipse 50% 60% at 10% 0%, color-mix(in srgb, var(--color-brand-500) 20%, transparent), transparent 70%), radial-gradient(ellipse 50% 60% at 90% 100%, color-mix(in srgb, var(--color-brand-400) 20%, transparent), transparent 70%)',
-        }}
-      />
-
-      <Container className="relative py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-          <div className="flex flex-col items-start gap-3">
-            <Logo variant="light" className="text-white" />
-            <p className="max-w-xs text-sm text-white/60">{m.footer_built_with()}</p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 md:col-span-2">
-            <div>
-              <h3 className={FOOTER_HEADING_CLASSES}>{m.footer_expertise_heading()}</h3>
-              <ul className="mt-5 space-y-3 text-sm">
-                {EXPERTISE_LINKS.map((link) => (
-                  <li key={link.label()}>
-                    <a href={link.href} className={FOOTER_LINK_CLASSES}>
-                      {link.label()}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className={FOOTER_HEADING_CLASSES}>{m.footer_company_heading()}</h3>
-              <ul className="mt-5 space-y-3 text-sm">
-                {COMPANY_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href} className={FOOTER_LINK_CLASSES}>
-                      {link.label()}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+    <footer className="bg-brand-950 text-white">
+      <Container className="max-w-7xl py-16">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Logo variant="light" />
           </div>
 
           <div>
-            <h3 className={FOOTER_HEADING_CLASSES}>{m.footer_connect_heading()}</h3>
-            <a
-              href={`mailto:${env.VITE_CONTACT_EMAIL}`}
-              className={cn('mt-5 block text-sm', FOOTER_LINK_CLASSES)}
-            >
-              {env.VITE_CONTACT_EMAIL}
-            </a>
+            <h3 className={HEADING}>{m.footer_office_heading()}</h3>
+            <p className={`${TEXT} mt-4`}>{m.footer_office_address()}</p>
+            <ul className={`${TEXT} mt-4 space-y-2`}>
+              <li className="flex items-center gap-2">
+                <Phone className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+                {hasContactPhone ? (
+                  <a href={`tel:${env.VITE_CONTACT_PHONE.replace(/[^+\d]/g, '')}`} className={LINK}>
+                    {env.VITE_CONTACT_PHONE}
+                  </a>
+                ) : (
+                  env.VITE_CONTACT_PHONE
+                )}
+              </li>
+              <li className="flex items-center gap-2">
+                <Mail className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+                {hasContactEmail ? (
+                  <a href={`mailto:${env.VITE_CONTACT_EMAIL}`} className={LINK}>
+                    {env.VITE_CONTACT_EMAIL}
+                  </a>
+                ) : (
+                  env.VITE_CONTACT_EMAIL
+                )}
+              </li>
+            </ul>
+          </div>
 
-            <div className="mt-8 border-t border-white/10 pt-8">
-              <p className="text-sm text-white/50">
-                &copy; {new Date().getFullYear()} {m.site_name()}. {m.footer_rights()}
-              </p>
+          <div className="grid grid-cols-2 gap-8">
+            <div>
+              <h3 className={HEADING}>{m.footer_contents_heading()}</h3>
+              <ul className={`${TEXT} mt-4 space-y-2`}>
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.path}>
+                    <Link to={localizePath(item.path, locale)} className={LINK}>
+                      {item.label()}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className={HEADING}>{m.footer_follow_heading()}</h3>
+              <SocialIcons
+                className="mt-4 flex-wrap"
+                itemClassName="border-white/30 text-white hover:border-brand-500 hover:bg-brand-500"
+              />
             </div>
           </div>
         </div>
       </Container>
+
+      <div className="border-t border-white/10">
+        <Container className="max-w-7xl py-6 text-center text-xs leading-relaxed text-white/60">
+          <p>
+            &copy; {new Date().getFullYear()} {m.site_name()} — {m.footer_copyright()}
+          </p>
+          <p>{m.footer_credit()}</p>
+        </Container>
+      </div>
     </footer>
   );
 }

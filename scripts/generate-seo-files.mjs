@@ -5,10 +5,20 @@ import { baseLocale, locales } from '../paraglide.config.mjs';
 
 const OUT_DIR = 'build/client';
 
-const siteUrl = (process.env.VITE_SITE_URL ?? 'https://hibusoft.com').replace(/\/$/, '');
+const siteUrl = (process.env.VITE_SITE_URL ?? 'http://localhost:5173').replace(/\/$/, '');
 
 /** Paths within each locale. Add entries here as routes are added. */
-const PATHS = ['', '/services', '/work', '/about'];
+const PATHS = [
+  '',
+  '/about',
+  '/clients',
+  '/track-record',
+  '/facilities',
+  '/equipment',
+  '/work',
+  '/services',
+  '/contact',
+];
 
 function urlEntry(path) {
   // Every URL advertises all locale variants, which is what Google expects from

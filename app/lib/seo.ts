@@ -3,6 +3,7 @@ import type { MetaDescriptor } from 'react-router';
 import { siteUrl } from './env';
 import { baseLocale, locales, type Locale } from './i18n/locales';
 
+const SITE_NAME = 'Construcciones La Plata S.A.';
 const OG_IMAGE_PATH = '/og-image.png';
 
 type PageMetaOptions = {
@@ -54,8 +55,8 @@ export function pageMeta({
     },
 
     { property: 'og:type', content: 'website' },
-    { property: 'og:site_name', content: 'Hibusoft' },
-    { property: 'og:locale', content: locale === 'es' ? 'es_HN' : 'en_US' },
+    { property: 'og:site_name', content: SITE_NAME },
+    { property: 'og:locale', content: locale === 'es' ? 'es_AR' : 'en_US' },
     { property: 'og:title', content: title },
     { property: 'og:description', content: description },
     { property: 'og:url', content: canonical },
@@ -73,7 +74,7 @@ export function pageMeta({
 type OrganizationSchemaOptions = {
   locale: Locale;
   description: string;
-  email: string;
+  email?: string;
 };
 
 /**
@@ -85,24 +86,21 @@ export function organizationSchema({ locale, description, email }: OrganizationS
     '@context': 'https://schema.org',
     '@type': ['Organization', 'ProfessionalService'],
     '@id': `${siteUrl}/#organization`,
-    name: 'Hibusoft',
+    name: SITE_NAME,
     url: absolute(`/${locale}`),
-    logo: absolute('/assets/hibusoft-favicon.svg'),
     image: absolute(OG_IMAGE_PATH),
+    alternateName: 'CLP',
     description,
-    email,
+    ...(email ? { email } : {}),
     address: {
       '@type': 'PostalAddress',
-      addressCountry: 'HN',
+      streetAddress: 'Calle 49 Nº 865',
+      addressLocality: 'La Plata',
+      addressRegion: 'Buenos Aires',
+      addressCountry: 'AR',
     },
-    areaServed: 'Worldwide',
     knowsLanguage: ['en', 'es'],
-    serviceType: [
-      'Custom software development',
-      'Web application development',
-      'Mobile application development',
-      'Cloud infrastructure',
-    ],
+    serviceType: ['Construction', 'Remodeling', 'Construction management'],
   };
 }
 
@@ -112,7 +110,7 @@ export function websiteSchema(locale: Locale) {
     '@type': 'WebSite',
     '@id': `${siteUrl}/#website`,
     url: absolute(`/${locale}`),
-    name: 'Hibusoft',
+    name: SITE_NAME,
     inLanguage: locale,
     publisher: { '@id': `${siteUrl}/#organization` },
   };

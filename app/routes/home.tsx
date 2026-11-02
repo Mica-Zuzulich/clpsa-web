@@ -1,12 +1,11 @@
 import { About } from '~/components/sections/about';
 import { Contact } from '~/components/sections/contact';
-import { Ethos } from '~/components/sections/ethos';
 import { Hero } from '~/components/sections/hero';
-import { Industries } from '~/components/sections/industries';
+import { Obras } from '~/components/sections/obras';
 import { Services } from '~/components/sections/services';
 import { Work } from '~/components/sections/work';
 import { JsonLd } from '~/components/seo/json-ld';
-import { env } from '~/lib/env';
+import { env, hasContactEmail } from '~/lib/env';
 import { baseLocale, isLocale } from '~/lib/i18n/locales';
 import { organizationSchema, pageMeta, websiteSchema } from '~/lib/seo';
 import { m } from '~/paraglide/messages';
@@ -31,14 +30,19 @@ export default function Home({ params }: Route.ComponentProps) {
 
   return (
     <>
-      <JsonLd schema={organizationSchema({ locale, description, email: env.VITE_CONTACT_EMAIL })} />
+      <JsonLd
+        schema={organizationSchema({
+          locale,
+          description,
+          email: hasContactEmail ? env.VITE_CONTACT_EMAIL : undefined,
+        })}
+      />
       <JsonLd schema={websiteSchema(locale)} />
       <Hero />
-      <Services />
-      <Industries />
-      <Ethos />
-      <Work />
       <About />
+      <Obras />
+      <Services />
+      <Work />
       <Contact />
     </>
   );

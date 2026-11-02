@@ -2,7 +2,6 @@ import { Outlet, useParams } from 'react-router';
 
 import { SiteFooter } from '~/components/layout/site-footer';
 import { SiteHeader } from '~/components/layout/site-header';
-import { WhatsAppButton } from '~/components/layout/whatsapp-button';
 import { isLocale } from '~/lib/i18n/locales';
 import { m } from '~/paraglide/messages';
 
@@ -30,7 +29,6 @@ export default function LocaleLayout() {
         <Outlet />
       </main>
       <SiteFooter />
-      <WhatsAppButton />
     </>
   );
 }

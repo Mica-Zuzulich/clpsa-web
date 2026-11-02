@@ -3,41 +3,32 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { useId, useRef, useState, type FormEvent } from 'react';
 
-import { contactEndpoint, env } from '~/lib/env';
+import { contactEndpoint, FORM_URL_PLACEHOLDER } from '~/lib/env';
 import { request } from '~/lib/http/client';
 import { HttpError } from '~/lib/http/errors';
 import { tapScale } from '~/lib/motion';
 import { queryKeys } from '~/lib/query/keys';
 import { m } from '~/paraglide/messages';
-import { TurnstileWidget, type TurnstileWidgetHandle } from './turnstile-widget';
 
 type ContactPayload = {
   email: string;
   description: string;
   // Mirrors the hidden "company" field below. Sent as-is (usually empty) so
-  // the backend can drop submissions from bots that skip our JS entirely and
-  // POST straight to the endpoint, filling every field they scraped from the
-  // static HTML.
+  // the receiving service can drop submissions from bots that skip our JS
+  // entirely and POST straight to the endpoint.
   company: string;
-  // Cloudflare Turnstile's challenge token. The backend verifies it against
-  // Cloudflare's siteverify endpoint — this form only proves a human loaded
-  // the widget, it never validates the token itself.
-  turnstileToken: string;
 };
 
-// Mirrors the backend DTO's constraints (create-contact.dto.ts) so the UI
-// gives immediate feedback that matches what the server will actually
-// enforce. These are UX affordances only, not a security boundary — see the
-// comment above EMAIL_PATTERN and in handleSubmit.
+// Límites del formulario. Son ayudas de UX, no un límite de seguridad: el
+// servicio que reciba el formulario debe validar por su cuenta.
 const MAX_EMAIL_LENGTH = 254;
 const MIN_DESCRIPTION_LENGTH = 10;
 const MAX_DESCRIPTION_LENGTH = 2000;
 
 // Deliberately simple/loose — good enough to catch obvious typos ("bob@")
-// and give the person a chance to fix them before a round-trip to the
-// backend. It is NOT a security control: anyone can post directly to the
-// endpoint without ever loading this form, so the backend's own @IsEmail()
-// validation (create-contact.dto.ts) is the only check that actually matters.
+// and give the person a chance to fix them before sending. It is NOT a
+// security control: anyone can post directly to the endpoint without ever
+// loading this form, so the receiving service's own validation is what counts.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function errorMessage(error: unknown): string {
@@ -46,15 +37,10 @@ function errorMessage(error: unknown): string {
       case 'timeout':
         return m.contact_form_error_timeout();
       case 'http':
-        // 400: the backend's ValidationPipe rejected the payload — a problem
-        // with what the person typed, not with our servers.
+        // 400: el servicio rechazó los datos — un problema de lo que escribió
+        // la persona, no de nuestros servidores.
         if (error.status === 400) return m.contact_form_error_validation();
-        // 403: the backend's Turnstile siteverify check rejected the token
-        // (expired, reused, or never valid). Coordinated with chambify-backend
-        // — revisit if it ends up using a different status or HttpError kind.
-        if (error.status === 403) return m.contact_form_error_captcha();
-        // 429: the contact endpoint's own throttle (5/hour), separate from
-        // "something's actually broken" — don't blame "our end" for it.
+        // 429: límite de envíos del servicio, distinto de "algo está roto".
         if (error.status === 429) return m.contact_form_error_rate_limit();
         return m.contact_form_error_http();
       case 'parse':
@@ -72,7 +58,6 @@ export function ContactForm() {
   const descriptionId = useId();
   const honeypotId = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
   // Bots fill every field they find; real visitors never see or touch this one.
   const [honeypot, setHoneypot] = useState('');
   const [descriptionLength, setDescriptionLength] = useState(0);
@@ -81,23 +66,19 @@ export function ContactForm() {
   // mutate() — see the comment in handleSubmit for why this isn't a real
   // validation layer.
   const [clientError, setClientError] = useState<string | null>(null);
-  // null until Turnstile hands back a token; also nulled out whenever that
-  // token stops being usable (expired, widget error, or already spent on a
-  // submit attempt) so a stale token can never be resubmitted.
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-
-  function resetTurnstile() {
-    setTurnstileToken(null);
-    turnstileRef.current?.reset();
-  }
 
   const mutation = useMutation({
     mutationKey: queryKeys.contact,
-    mutationFn: (payload: ContactPayload) =>
-      request<void>(contactEndpoint, {
-        method: 'POST',
-        body: payload,
-      }),
+    mutationFn: (payload: ContactPayload) => {
+      // TODO(CLPSA): configurar VITE_FORM_URL con el servicio que reciba el
+      // formulario. Mientras sea el marcador no se envía nada a ningún lado.
+      if (contactEndpoint === FORM_URL_PLACEHOLDER) {
+        return Promise.reject(
+          new HttpError('http', `Formulario sin configurar: ${FORM_URL_PLACEHOLDER}`)
+        );
+      }
+      return request<void>(contactEndpoint, { method: 'POST', body: payload });
+    },
     // Only clear the fields on success — on error, the person should not
     // lose what they typed.
     onSuccess: () => {
@@ -105,17 +86,6 @@ export function ContactForm() {
       setHoneypot('');
       setDescriptionLength(0);
       setClientError(null);
-      resetTurnstile();
-    },
-    // 403 means the backend's Turnstile siteverify check rejected the token
-    // outright — resubmitting the same token would just fail again, so force
-    // a fresh challenge. Other error kinds (network/timeout/400/429/500)
-    // leave the token's validity unknown, so it's left alone to avoid
-    // discarding one that's still good.
-    onError: (error) => {
-      if (error instanceof HttpError && error.status === 403) {
-        resetTurnstile();
-      }
     },
   });
 
@@ -131,12 +101,8 @@ export function ContactForm() {
     const description = String(form.get('description') ?? '').trim();
 
     // Everything below is UX only: it lets us show an error instantly
-    // instead of waiting on a round-trip to the backend. It is NOT a
-    // security barrier — anyone can bypass this form entirely and POST
-    // straight to the contact endpoint. The backend's DTO validation
-    // (create-contact.dto.ts) is the only enforcement that actually counts,
-    // and errorMessage()/HttpError above already handles what happens when
-    // the backend rejects a payload.
+    // instead of waiting on a round-trip. It is NOT a security barrier —
+    // anyone can bypass this form and POST straight to the endpoint.
     if (!EMAIL_PATTERN.test(email)) {
       setClientError(m.contact_form_error_email_invalid());
       return;
@@ -145,17 +111,11 @@ export function ContactForm() {
       setClientError(m.contact_form_error_description_too_short());
       return;
     }
-    // Belt-and-suspenders: the submit button is already disabled without a
-    // token, but nothing stops a direct form.requestSubmit() call from
-    // skipping that check.
-    if (!turnstileToken) return;
-
     setClientError(null);
     mutation.mutate({
       email,
       description,
       company: String(form.get('company') ?? ''),
-      turnstileToken,
     });
   }
 
@@ -220,17 +180,9 @@ export function ContactForm() {
           />
         </div>
 
-        <TurnstileWidget
-          ref={turnstileRef}
-          siteKey={env.VITE_TURNSTILE_SITE_KEY}
-          onToken={setTurnstileToken}
-          onExpire={resetTurnstile}
-          onError={resetTurnstile}
-        />
-
         <motion.button
           type="submit"
-          disabled={mutation.isPending || !turnstileToken}
+          disabled={mutation.isPending}
           whileTap={shouldReduceMotion ? undefined : tapScale}
           className="flex w-full items-center justify-center gap-2 rounded-full py-3.5 font-label text-sm font-semibold tracking-wide text-white uppercase shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           style={{

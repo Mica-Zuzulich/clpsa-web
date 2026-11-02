@@ -12,6 +12,11 @@ export default {
         `/${locale}/services`,
         `/${locale}/work`,
         `/${locale}/about`,
+        `/${locale}/clients`,
+        `/${locale}/track-record`,
+        `/${locale}/facilities`,
+        `/${locale}/equipment`,
+        `/${locale}/contact`,
       ]),
     ],
     // The active locale is module-level state during prerender (see

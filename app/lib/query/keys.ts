@@ -3,6 +3,6 @@
  * invalidation greppable and stops two call sites from drifting apart.
  */
 export const queryKeys = {
-  all: ['hibusoft'] as const,
-  contact: ['hibusoft', 'contact'] as const,
+  all: ['clpsa'] as const,
+  contact: ['clpsa', 'contact'] as const,
 } as const;

@@ -1,5 +1,6 @@
-import '@fontsource-variable/inter';
-import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/manrope';
+import '@fontsource/open-sans/400.css';
+import '@fontsource/open-sans/600.css';
 import './app.css';
 
 import type { ReactNode } from 'react';
@@ -42,15 +43,15 @@ export function Layout({ children }: { children: ReactNode }) {
           <meta httpEquiv="Content-Security-Policy" content={networkPolicy()} />
         ) : null}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/assets/hibusoft-favicon.svg" type="image/svg+xml" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="apple-touch-icon" href="/assets/png/hibusoft-favicon-256.png" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         {/* Literal hex, not a var() reference — this meta tag is read by the
             browser chrome (status bar/tab color), not CSS, so it can't
-            resolve custom properties. Kept in sync with `--color-brand-700`
+            resolve custom properties. Kept in sync with `--color-brand-950`
             in app.css by hand. */}
-        <meta name="theme-color" content="#1f96a3" />
+        <meta name="theme-color" content="#071e32" />
         <Meta />
         <Links />
       </head>

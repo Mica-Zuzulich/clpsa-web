@@ -30,3 +30,14 @@ type ButtonProps = ComponentProps<'button'> & VariantProps<typeof buttonVariants
 export function Button({ className, variant, size, ...props }: ButtonProps) {
   return <button className={cn(buttonVariants({ variant, size }), className)} {...props} />;
 }
+
+/**
+ * Botón redondeado de las secciones de la home (como la referencia):
+ * `accent` = celeste sobre fondos oscuros, `dark` = azul marino sobre fondos celestes.
+ */
+export function pillButton(tone: 'accent' | 'dark' = 'accent') {
+  return cn(
+    'inline-flex items-center justify-center rounded-full px-9 py-3.5 font-display text-[13px] font-bold tracking-wider whitespace-nowrap uppercase text-white transition-colors',
+    tone === 'accent' ? 'bg-brand-500 hover:bg-brand-700' : 'bg-brand-950 hover:bg-brand-900'
+  );
+}

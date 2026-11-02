@@ -7,32 +7,32 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
-  /* Used by the Core Disciplines and Industries sections to match the Stitch reference. */
-  --font-hanken: 'Hanken Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
-  --font-label: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Open Sans', ui-sans-serif, sans-serif;
+  /* Títulos y etiquetas: Manrope. Texto: Open Sans (guía: tisico-sa.com.ar). */
+  --font-hanken: 'Manrope Variable', 'Open Sans', ui-sans-serif, sans-serif;
+  --font-label: 'Manrope Variable', 'Open Sans', ui-sans-serif, sans-serif;
 
   /* Brand ramp. Rebuilt from the new brand palette's "sky" color
      (public/assets/README.md — #6CD7E3, hue ~186deg, sat 68%). Sky's literal
      hex lands closest to step 400; the rest is interpolated at the same
      hue/saturation, varying only lightness, so the ramp stays smooth. */
-  --color-brand-50: #eefafc;
-  --color-brand-100: #d4f3f7;
-  --color-brand-200: #b6ebf1;
-  --color-brand-300: #94e2eb;
-  --color-brand-400: #69d6e2;
-  --color-brand-500: #3ccada;
-  --color-brand-600: #26b5c5;
-  --color-brand-700: #1f96a3;
-  --color-brand-800: #197a85;
-  --color-brand-900: #145e67;
-  --color-brand-950: #0e4349;
+  --color-brand-50: #f3f7fb;
+  --color-brand-100: #e4edf5;
+  --color-brand-200: #c7d9e8;
+  --color-brand-300: #9dbfd9;
+  --color-brand-400: #5fa3cf;
+  --color-brand-500: #3399cc;
+  --color-brand-600: #1a73b0;
+  --color-brand-700: #005aa7;
+  --color-brand-800: #0a4378;
+  --color-brand-900: #0b2c4a;
+  --color-brand-950: #071e32;
 
   /* Gris texto — the new palette's dedicated body-copy color. Static rather
      than :root-reactive because the sections that use it force their own
      light background regardless of the site's forced-dark class below. */
-  --color-charcoal: #2c2c2a;
+  --color-charcoal: #2b3640;
 
   /* Neutral UI ramp, rebuilt from the new palette's "core" (near-white,
      #EEFBFF) and "ink" (near-black, #131922) anchors — exact at 50/950.
@@ -40,40 +40,40 @@
      core's raw HSL saturation (100% — an artifact of it being so light):
      interpolating that down linearly put vivid blue in the *middle* of the
      ramp instead of gray. Hue (~205deg) is the core/ink-anchor average. */
-  --color-ink-50: #eefbff;
-  --color-ink-100: #e2e6e9;
-  --color-ink-200: #ced5d9;
-  --color-ink-300: #b8c1c7;
-  --color-ink-400: #9ba8b0;
-  --color-ink-500: #7d8d99;
-  --color-ink-600: #677883;
-  --color-ink-700: #55636d;
-  --color-ink-800: #465159;
-  --color-ink-900: #363e45;
-  --color-ink-950: #131922;
+  --color-ink-50: #f5f5f5;
+  --color-ink-100: #ececec;
+  --color-ink-200: #dcdfe2;
+  --color-ink-300: #c3c8cd;
+  --color-ink-400: #9aa3ab;
+  --color-ink-500: #7a848d;
+  --color-ink-600: #5f6972;
+  --color-ink-700: #4a535b;
+  --color-ink-800: #343c43;
+  --color-ink-900: #1f262c;
+  --color-ink-950: #071e32;
 
   /* Hero-only palette lifted from the Stitch reference. Fixed values, not
      theme-reactive: the hero forces this look regardless of light/dark mode.
      Kept in sync with brand-700/brand-50 by hand (see app/root.tsx's
      theme-color meta tag for the same convention). */
-  --color-primary-container: #1f96a3;
-  --color-on-primary-container: #eefafc;
+  --color-primary-container: #12436a;
+  --color-on-primary-container: #f3f7fb;
 
   /* Sage ramp. Secondary palette for the teal-themed Work section only —
      kept separate from `brand` so Work stays untouched by the site-wide
      repalette. 100-900 are the literal hex values already in use there,
      ordered by lightness; only 50 and 950 are extrapolated endpoints. */
-  --color-sage-50: #f8faf9;
-  --color-sage-100: #eef3f1;
-  --color-sage-200: #dde8e4;
-  --color-sage-300: #8fe4e0;
-  --color-sage-400: #6fa88d;
-  --color-sage-500: #22d3d0;
-  --color-sage-600: #67716f;
-  --color-sage-700: #1c8c86;
-  --color-sage-800: #146560;
-  --color-sage-900: #263437;
-  --color-sage-950: #182225;
+  --color-sage-50: #f5f7f9;
+  --color-sage-100: #eaeff3;
+  --color-sage-200: #d5dee6;
+  --color-sage-300: #9dbfd9;
+  --color-sage-400: #6b8fb0;
+  --color-sage-500: #3399cc;
+  --color-sage-600: #5b6b7a;
+  --color-sage-700: #12436a;
+  --color-sage-800: #0b2c4a;
+  --color-sage-900: #0a2036;
+  --color-sage-950: #071e32;
 
   /* Single-value accent for error/destructive states inside the sage-themed
      sections — a different hue entirely, not part of the ramp above. */
@@ -88,27 +88,27 @@
      lilac in the brand repalette. Kept as its own ramp rather than folded
      into `secondary` so that ramp's other consumers (nav CTA, dark-mode
      ring/accent, icon grid) stay untouched. */
-  --color-flame-300: #fdba74;
-  --color-flame-400: #fb923c;
-  --color-flame-500: #f97316;
-  --color-flame-700: #c2410c;
+  --color-flame-300: #8ccbea;
+  --color-flame-400: #5ab4e0;
+  --color-flame-500: #3399cc;
+  --color-flame-700: #1d5f8c;
 
   /* Secondary ramp, rebuilt from the new brand palette's "lilac"
      (#BDBCFD, hue ~241deg). Literal lilac lands closest to step 200.
      Saturation is capped to 68% (matching brand/tertiary's magnitude)
      instead of lilac's raw 94% — at 94%, the dark steps (600-950) turned
      neon indigo instead of a deep muted lilac/violet. */
-  --color-secondary-50: #eeeefc;
-  --color-secondary-100: #d5d4f7;
-  --color-secondary-200: #b7b6f1;
-  --color-secondary-300: #9594eb;
-  --color-secondary-400: #6b69e2;
-  --color-secondary-500: #3f3cda;
-  --color-secondary-600: #2826c5;
-  --color-secondary-700: #211fa3;
-  --color-secondary-800: #1b1985;
-  --color-secondary-900: #151467;
-  --color-secondary-950: #0f0e49;
+  --color-secondary-50: #f3f6f9;
+  --color-secondary-100: #e3e9ef;
+  --color-secondary-200: #c8d3de;
+  --color-secondary-300: #a3b4c6;
+  --color-secondary-400: #7c92aa;
+  --color-secondary-500: #5a7391;
+  --color-secondary-600: #46607c;
+  --color-secondary-700: #364c64;
+  --color-secondary-800: #293a4d;
+  --color-secondary-900: #1d2a39;
+  --color-secondary-950: #121a25;
 
   /* Tertiary ramp, the new brand palette's third accent — "mint"
      (#98E9BE, hue ~148deg, sat 65%). Alternates with brand/secondary in the

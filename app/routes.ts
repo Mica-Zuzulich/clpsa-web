@@ -10,6 +10,11 @@ export default [
     route('services', 'routes/services.tsx'),
     route('work', 'routes/work.tsx'),
     route('about', 'routes/about.tsx'),
+    route('clients', 'routes/clients.tsx'),
+    route('track-record', 'routes/track-record.tsx'),
+    route('facilities', 'routes/facilities.tsx'),
+    route('equipment', 'routes/equipment.tsx'),
+    route('contact', 'routes/contact.tsx'),
   ]),
   route('*', 'routes/not-found.tsx'),
 ] satisfies RouteConfig;
