@@ -13,7 +13,6 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative flex min-h-[640px] items-center justify-center overflow-hidden bg-black pt-32 pb-24 md:h-screen"
     >
-      {/* TODO(CLPSA): reemplazar por fotos reales de obra (public/). */}
       <ImageCarousel />
       <div aria-hidden className="absolute inset-0 z-0 bg-black/55" />
 
@@ -30,6 +29,27 @@ export function Hero() {
         <a href="#about" className={`${pillButton('accent')} mt-10`}>
           {m.hero_cta_secondary()}
         </a>
+        <dl className="mx-auto mt-12 flex max-w-md items-center justify-center gap-10 text-white">
+          <div>
+            <dt className="sr-only">{m.stat_years_label()}</dt>
+            <dd className="font-display text-4xl font-extrabold sm:text-5xl">
+              {m.stat_years_value()}
+              <span className="mt-1 block text-sm font-normal tracking-wide">
+                {m.stat_years_label()}
+              </span>
+            </dd>
+          </div>
+          <div aria-hidden className="h-14 w-px bg-white/40" />
+          <div>
+            <dt className="sr-only">{m.stat_works_label()}</dt>
+            <dd className="font-display text-4xl font-extrabold sm:text-5xl">
+              {m.stat_works_value()}
+              <span className="mt-1 block text-sm font-normal tracking-wide">
+                {m.stat_works_label()}
+              </span>
+            </dd>
+          </div>
+        </dl>
       </Container>
 
       <a

@@ -1,41 +1,18 @@
-import { Building2, ClipboardList, Hammer, HardHat, Wrench, type LucideIcon } from 'lucide-react';
-
 import { Container } from '~/components/layout/container';
-import { pillButton } from '~/components/ui/button';
-import { ScrollRow } from '~/components/ui/scroll-row';
+import { CATEGORIES, type CategoryId } from '~/lib/taxonomy';
 import { m } from '~/paraglide/messages';
 
-type Service = {
-  icon: LucideIcon;
-  tag: () => string;
-  title: () => string;
+// Fotos de public/assets/obras/ que ilustran cada categoría.
+const PHOTOS: Record<CategoryId, string> = {
+  architecture: '/assets/obras/caps-la-rotonda/04.webp',
+  restoration: '/assets/obras/obras-viejas-emblematicas/01.webp',
+  hydraulic: '/assets/obras/imp-y-eb-monte-hermoso/01.webp',
+  road: '/assets/obras/obras-viejas-emblematicas/04.webp',
+  'public-spaces': '/assets/obras/reserva-el-durazno/04.webp',
+  'real-estate': '/assets/obras/edif-nunez/04.webp',
 };
 
-const SERVICES: Service[] = [
-  {
-    icon: Building2,
-    tag: () => m.service_tag_construction(),
-    title: () => m.service_construction_title(),
-  },
-  {
-    icon: Hammer,
-    tag: () => m.service_tag_remodeling(),
-    title: () => m.service_remodeling_title(),
-  },
-  {
-    icon: ClipboardList,
-    tag: () => m.service_tag_management(),
-    title: () => m.service_management_title(),
-  },
-  { icon: HardHat, tag: () => m.service_tag_civil(), title: () => m.service_civil_title() },
-  {
-    icon: Wrench,
-    tag: () => m.service_tag_maintenance(),
-    title: () => m.service_maintenance_title(),
-  },
-];
-
-/** Texto a la izquierda y carrusel de tarjetas (foto 16:9, etiqueta, título) a la derecha. */
+/** Los 6 servicios del brochure como tarjetas con foto. */
 export function Services() {
   return (
     <section
@@ -44,49 +21,41 @@ export function Services() {
       className="scroll-mt-20 bg-white py-20 md:py-28"
     >
       <Container className="max-w-7xl">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-          <div className="max-w-[540px]">
-            <p className="font-display text-sm font-semibold tracking-[0.2em] text-brand-500 uppercase">
-              {m.services_eyebrow()}
-            </p>
-            <h2
-              id="services-heading"
-              className="mt-4 text-4xl leading-tight font-extralight text-brand-950 sm:text-5xl"
-            >
-              {m.services_title_light()}{' '}
-              <strong className="font-extrabold">{m.services_title_strong()}</strong>
-            </h2>
-            <a href="#contact" className={`${pillButton('accent')} mt-8`}>
-              {m.services_cta()}
-            </a>
-          </div>
-
-          <ScrollRow arrowsClassName="text-brand-950">
-            {SERVICES.map((service) => {
-              const Icon = service.icon;
-              return (
-                <li key={service.title()} className="w-[78%] shrink-0 snap-start sm:w-[62%]">
-                  <a href="#contact" className="group block">
-                    {/* TODO(CLPSA): foto real del servicio (800×450). */}
-                    <div className="flex aspect-video items-center justify-center overflow-hidden bg-brand-900">
-                      <Icon
-                        className="h-16 w-16 text-white/25 transition-transform duration-500 group-hover:scale-110"
-                        strokeWidth={1}
-                        aria-hidden
-                      />
-                    </div>
-                    <p className="mt-5 font-display text-xs font-semibold tracking-[0.2em] text-brand-500 uppercase">
-                      {service.tag()}
-                    </p>
-                    <h3 className="mt-1 font-display text-lg font-extrabold text-brand-950 transition-colors group-hover:text-brand-500">
-                      {service.title()}
-                    </h3>
-                  </a>
-                </li>
-              );
-            })}
-          </ScrollRow>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="font-display text-sm font-semibold tracking-[0.2em] text-brand-500 uppercase">
+            {m.services_eyebrow()}
+          </p>
+          <h2
+            id="services-heading"
+            className="mt-4 text-4xl leading-tight font-extralight text-brand-950 sm:text-5xl"
+          >
+            {m.services_title_light()}{' '}
+            <strong className="font-extrabold">{m.services_title_strong()}</strong>
+          </h2>
         </div>
+
+        <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {CATEGORIES.map((category) => (
+            <li key={category.id} id={category.id} className="scroll-mt-28 bg-ink-50">
+              <img
+                src={PHOTOS[category.id]}
+                alt=""
+                width={800}
+                height={450}
+                loading="lazy"
+                className="aspect-video w-full object-cover"
+              />
+              <div className="p-6">
+                <h3 className="font-display text-lg font-extrabold text-brand-950">
+                  {category.label()}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-charcoal">
+                  {category.description()}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

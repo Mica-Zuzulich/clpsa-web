@@ -11,11 +11,15 @@ describe('networkPolicy', () => {
   });
 
   it('only allows same-origin requests while the form URL is the placeholder', () => {
-    expect(networkPolicy('[URL_FORMULARIO]')).toBe("default-src 'self'; connect-src 'self'");
+    expect(networkPolicy('[URL_FORMULARIO]')).toContain("default-src 'self'; connect-src 'self';");
   });
 
   // Without it, anything the header policy does not name would be unrestricted.
   it('keeps default-src locked to self', () => {
     expect(networkPolicy('https://forms.example.test')).toMatch(/^default-src 'self';/);
+  });
+
+  it('never allows unsafe-inline for scripts', () => {
+    expect(networkPolicy('https://forms.example.test')).not.toMatch(/script-src[^;]*unsafe-inline/);
   });
 });

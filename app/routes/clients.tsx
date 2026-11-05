@@ -1,4 +1,4 @@
-import { PageShell } from '~/components/layout/page-shell';
+import { ClientsPageContent } from '~/components/sections/clients-page';
 import { baseLocale, isLocale } from '~/lib/i18n/locales';
 import { pageMeta } from '~/lib/seo';
 import { m } from '~/paraglide/messages';
@@ -17,5 +17,5 @@ export function meta({ params }: Route.MetaArgs) {
 }
 
 export default function ClientsPage() {
-  return <PageShell title={m.page_clients_title()} body={m.page_clients_body()} />;
+  return <ClientsPageContent />;
 }

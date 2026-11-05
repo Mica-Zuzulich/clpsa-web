@@ -1,9 +1,9 @@
 import { About } from '~/components/sections/about';
+import { Clients } from '~/components/sections/clients';
 import { Contact } from '~/components/sections/contact';
 import { Hero } from '~/components/sections/hero';
 import { Obras } from '~/components/sections/obras';
 import { Services } from '~/components/sections/services';
-import { Work } from '~/components/sections/work';
 import { JsonLd } from '~/components/seo/json-ld';
 import { env, hasContactEmail } from '~/lib/env';
 import { baseLocale, isLocale } from '~/lib/i18n/locales';
@@ -42,7 +42,7 @@ export default function Home({ params }: Route.ComponentProps) {
       <About />
       <Obras />
       <Services />
-      <Work />
+      <Clients />
       <Contact />
     </>
   );

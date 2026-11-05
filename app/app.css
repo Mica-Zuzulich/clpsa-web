@@ -302,3 +302,41 @@
     }
   }
 }
+
+/* Franja de logos de la página Clientes: desplazamiento lento y continuo. */
+@keyframes clients-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility clients-marquee {
+  animation: clients-marquee 70s linear infinite;
+  &:hover,
+  &:focus-within {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Entrada suave en secuencia (usar con --rise-delay). Sin animación si se pide reducir movimiento. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility rise-in {
+  animation: rise-in 0.8s ease-out both;
+  animation-delay: var(--rise-delay, 0s);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

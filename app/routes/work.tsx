@@ -17,9 +17,5 @@ export function meta({ params }: Route.MetaArgs) {
 }
 
 export default function WorkPage() {
-  return (
-    <div className="pt-20">
-      <Work />
-    </div>
-  );
+  return <Work />;
 }

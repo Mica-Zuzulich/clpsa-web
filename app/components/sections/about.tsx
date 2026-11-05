@@ -1,11 +1,15 @@
+import { Link, useLocation } from 'react-router';
+
 import { pillButton } from '~/components/ui/button';
+import { localeFromPathname, localizePath } from '~/lib/i18n/runtime';
 import { m } from '~/paraglide/messages';
 
-// TODO(CLPSA): foto real de la empresa u obra (ponerla en public/ y cambiar la ruta).
-const ABOUT_PHOTO = '/pexels-markus-winkler-1430818-30885764.jpg';
+const ABOUT_PHOTO = '/assets/obras/hosp-iriarte/02.webp';
 
 /** Introducción: fondo azul marino, texto a la izquierda y foto a la derecha. */
 export function About() {
+  const locale = localeFromPathname(useLocation().pathname);
+
   return (
     <section
       id="about"
@@ -27,9 +31,9 @@ export function About() {
             <span className="text-brand-500">{m.about_title_3()}</span>
           </h2>
           <p className="mt-6 text-base leading-relaxed text-white/80">{m.about_body_1()}</p>
-          <a href="#work" className={`${pillButton('accent')} mt-8`}>
+          <Link to={localizePath('/work', locale)} className={`${pillButton('accent')} mt-8`}>
             {m.about_cta()}
-          </a>
+          </Link>
         </div>
 
         <img

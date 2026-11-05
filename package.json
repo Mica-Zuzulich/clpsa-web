@@ -9,7 +9,7 @@
   "packageManager": "pnpm@11.1.2",
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router build && node ./scripts/generate-seo-files.mjs",
+    "build": "react-router build && node ./scripts/generate-seo-files.mjs && node ./scripts/csp-hashes.mjs",
     "preview": "vite preview",
     "i18n:compile": "node ./scripts/i18n-compile.mjs",
     "typecheck": "react-router typegen && tsc --noEmit",

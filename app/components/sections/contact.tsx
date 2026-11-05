@@ -1,10 +1,12 @@
+import { Mail, MapPin, Phone } from 'lucide-react';
+
 import { Container } from '~/components/layout/container';
 import { ContactForm } from '~/components/sections/contact-form';
 import { pillButton } from '~/components/ui/button';
+import { env, hasContactEmail, hasContactPhone } from '~/lib/env';
 import { m } from '~/paraglide/messages';
 
-// TODO(CLPSA): foto real de fondo (public/).
-const CTA_BACKGROUND = '/pexels-alexasfotos-8865050.jpg';
+const CTA_BACKGROUND = '/assets/obras/caps-la-rotonda/03.webp';
 
 /** Banda de contacto sobre foto con degradé azul, y debajo el formulario. */
 export function Contact() {
@@ -47,6 +49,33 @@ export function Contact() {
             </h3>
             <p className="mt-5 max-w-md text-base text-charcoal">{m.contact_subtitle()}</p>
             <p className="mt-4 max-w-md text-sm text-charcoal">{m.contact_response_note()}</p>
+            <ul className="mt-8 space-y-3 text-sm text-brand-950">
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+                <span>
+                  <span className="sr-only">{m.contact_address_label()}: </span>
+                  {m.footer_office_address()}
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+                {hasContactPhone ? (
+                  <a href={`tel:${env.VITE_CONTACT_PHONE.replace(/[^+\d]/g, '')}`}>
+                    {env.VITE_CONTACT_PHONE}
+                  </a>
+                ) : (
+                  env.VITE_CONTACT_PHONE
+                )}
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+                {hasContactEmail ? (
+                  <a href={`mailto:${env.VITE_CONTACT_EMAIL}`}>{env.VITE_CONTACT_EMAIL}</a>
+                ) : (
+                  env.VITE_CONTACT_EMAIL
+                )}
+              </li>
+            </ul>
           </div>
           <ContactForm />
         </Container>

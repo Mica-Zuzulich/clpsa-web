@@ -81,12 +81,12 @@ export function SiteHeader() {
                   {item.children ? (
                     <ul className="invisible absolute top-full left-0 z-50 min-w-56 border-t-2 border-brand-500 bg-brand-950 py-3 text-white opacity-0 shadow-xl transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                       {item.children.map((child) => (
-                        <li key={child()}>
+                        <li key={child.suffix}>
                           <Link
-                            to={href}
+                            to={`${href}${child.suffix}`}
                             className="block px-6 py-2.5 text-sm text-white/85 transition-colors hover:bg-white/5 hover:text-brand-400"
                           >
-                            {child()}
+                            {child.label()}
                           </Link>
                         </li>
                       ))}
@@ -142,13 +142,13 @@ export function SiteHeader() {
                   {item.children ? (
                     <ul className="mb-3 ml-4 border-l-2 border-brand-200 pl-4">
                       {item.children.map((child) => (
-                        <li key={child()}>
+                        <li key={child.suffix}>
                           <Link
-                            to={href}
+                            to={`${href}${child.suffix}`}
                             onClick={() => setMenuOpen(false)}
                             className="block py-1.5 text-sm text-charcoal"
                           >
-                            {child()}
+                            {child.label()}
                           </Link>
                         </li>
                       ))}
