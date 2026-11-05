@@ -57,7 +57,7 @@ export function SiteHeader() {
         )}
       >
         <Link to={localizePath('/', locale)} className="shrink-0" aria-label={m.site_name()}>
-          <Logo variant={solid ? 'default' : 'light'} />
+          <Logo variant={solid ? 'default' : 'clear'} />
         </Link>
 
         <nav aria-label={m.nav_main_label()} className="hidden xl:block">
