@@ -81,7 +81,6 @@ export function SiteFooter() {
           <p>
             &copy; {new Date().getFullYear()} {m.site_name()} — {m.footer_copyright()}
           </p>
-          <p>{m.footer_credit()}</p>
         </Container>
       </div>
     </footer>

@@ -57,12 +57,12 @@ export const FEATURED_OBRAS: FeaturedObra[] = [
     photos: 4,
   },
   {
-    slug: 'obras-viejas-emblematicas',
+    slug: 'hotel-provincial',
     name: 'Fachadas del Hotel Provincial',
     place: 'Mar del Plata',
     year: 2005,
     cover: '01.webp',
-    photos: 4,
+    photos: 1,
   },
 ];
 
@@ -155,14 +155,40 @@ export const OBRAS: Obra[] = [
     cover: '04.webp',
     photos: 4,
   },
-  // Carpeta compuesta: Hotel Provincial (2005), Casa del Puente (2009), Instituto Unzué (2016) y Ruta 6.
-  // [CONFIRMAR] si conviene separarla en una galería por obra.
   {
-    slug: 'obras-viejas-emblematicas',
-    name: 'Obras emblemáticas',
-    categories: ['restoration', 'road'],
+    slug: 'hotel-provincial',
+    name: 'Fachadas del Hotel Provincial',
+    place: 'Mar del Plata',
+    year: 2005,
+    categories: ['restoration'],
     cover: '01.webp',
-    photos: 4,
+    photos: 1,
+  },
+  {
+    slug: 'casa-del-puente',
+    name: 'Casa del Puente',
+    place: 'Mar del Plata',
+    year: 2009,
+    categories: ['restoration'],
+    cover: '01.webp',
+    photos: 1,
+  },
+  {
+    slug: 'instituto-unzue',
+    name: 'Instituto Unzué',
+    place: 'Mar del Plata',
+    year: 2016,
+    categories: ['restoration'],
+    cover: '01.webp',
+    photos: 1,
+  },
+  // [CONFIRMAR] que la foto "ruta6 - prov de bs as 2003" es el Tramo 6, Secciones I y II (2007) del brochure: el año del archivo (2003) no coincide.
+  {
+    slug: 'ruta-6',
+    name: 'Ruta provincial Nº 6, Tramo 6',
+    categories: ['road'],
+    cover: '01.webp',
+    photos: 1,
   },
 
   // --- Provisorias: no figuran en el brochure [CONFIRMAR nombre, lugar, año y categoría] ---

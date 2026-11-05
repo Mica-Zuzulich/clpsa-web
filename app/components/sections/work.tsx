@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 
 import { Container } from '~/components/layout/container';
@@ -50,7 +50,6 @@ function Card({ obra, onOpen }: { obra: Obra; onOpen: () => void }) {
 export function Work() {
   const locale = localeFromPathname(useLocation().pathname);
   const [searchParams, setSearchParams] = useSearchParams();
-  const [selected, setSelected] = useState<Obra | null>(null);
 
   // El filtro viene de la URL (?cat=...), que usa el menú. Hasta hidratar se
   // muestra "todas", así el HTML prerenderizado y el primer render coinciden.
@@ -62,12 +61,17 @@ export function Work() {
   const cat = searchParams.get('cat');
   const filter: Filter = hydrated && isCategoryId(cat) ? cat : 'all';
 
-  const select = (next: Filter) => {
-    setSearchParams(next === 'all' ? {} : { cat: next }, {
-      replace: true,
-      preventScrollReset: true,
-    });
+  // La galería abierta también vive en la URL (?obra=<slug>), que usan el menú y Antecedentes.
+  const obraParam = searchParams.get('obra');
+  const selected = hydrated ? (OBRAS.find((o) => o.slug === obraParam) ?? null) : null;
+
+  const update = (cat: Filter, obra: string | null) => {
+    const next: Record<string, string> = {};
+    if (cat !== 'all') next.cat = cat;
+    if (obra) next.obra = obra;
+    setSearchParams(next, { replace: true, preventScrollReset: true });
   };
+  const select = (next: Filter) => update(next, null);
 
   const obras = filter === 'all' ? OBRAS : OBRAS.filter((o) => o.categories.includes(filter));
   const filters: { id: Filter; label: string }[] = [
@@ -123,7 +127,7 @@ export function Work() {
             <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {obras.map((obra) => (
                 <li key={obra.slug}>
-                  <Card obra={obra} onOpen={() => setSelected(obra)} />
+                  <Card obra={obra} onOpen={() => update(filter, obra.slug)} />
                 </li>
               ))}
             </ul>
@@ -143,7 +147,7 @@ export function Work() {
       </section>
 
       {selected ? (
-        <Gallery key={selected.slug} obra={selected} onClose={() => setSelected(null)} />
+        <Gallery key={selected.slug} obra={selected} onClose={() => update(filter, null)} />
       ) : null}
     </>
   );

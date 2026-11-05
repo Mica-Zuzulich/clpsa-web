@@ -5,9 +5,9 @@ import { m } from '~/paraglide/messages';
 // Fotos de public/assets/obras/ que ilustran cada categoría.
 const PHOTOS: Record<CategoryId, string> = {
   architecture: '/assets/obras/caps-la-rotonda/04.webp',
-  restoration: '/assets/obras/obras-viejas-emblematicas/01.webp',
+  restoration: '/assets/obras/hotel-provincial/01.webp',
   hydraulic: '/assets/obras/imp-y-eb-monte-hermoso/01.webp',
-  road: '/assets/obras/obras-viejas-emblematicas/04.webp',
+  road: '/assets/obras/ruta-6/01.webp',
   'public-spaces': '/assets/obras/reserva-el-durazno/04.webp',
   'real-estate': '/assets/obras/edif-nunez/04.webp',
 };

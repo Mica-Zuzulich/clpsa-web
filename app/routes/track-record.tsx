@@ -1,4 +1,4 @@
-import { PageShell } from '~/components/layout/page-shell';
+import { TrackRecord } from '~/components/sections/track-record';
 import { baseLocale, isLocale } from '~/lib/i18n/locales';
 import { pageMeta } from '~/lib/seo';
 import { m } from '~/paraglide/messages';
@@ -17,5 +17,5 @@ export function meta({ params }: Route.MetaArgs) {
 }
 
 export default function TrackRecordPage() {
-  return <PageShell title={m.page_track_record_title()} body={m.page_track_record_body()} />;
+  return <TrackRecord />;
 }

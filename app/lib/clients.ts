@@ -50,7 +50,7 @@ export const PUBLIC_CLIENTS: Client[] = [
   // [CONFIRMAR] relación: obra de red de agua en La Plata, cliente no indicado.
   { name: 'Municipalidad de La Plata', photo: 'recambio-red-agua-la-plata/01.webp' },
   // [CONFIRMAR] relación: obra de restauración en Mar del Plata (partido de General Pueyrredon), cliente no indicado.
-  { name: 'Municipalidad de General Pueyrredon', photo: 'obras-viejas-emblematicas/01.webp' },
+  { name: 'Municipalidad de General Pueyrredon', photo: 'hotel-provincial/01.webp' },
   { name: 'Ministerio de Obras Públicas (Argentina)' },
   { name: 'Banco Provincia' },
   // [CONFIRMAR] que la obra "Puesta en valor Edificio ARBA" (Morón) es para este cliente.
