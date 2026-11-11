@@ -1,14 +1,9 @@
 # =============================================================================
 # .htaccess para Apache (Towebs) — Construcciones La Plata S.A.
 #
-# Copiar este archivo a la raíz publicada del hosting (public_html), junto al
-# contenido de build/client. NO está en public/, así que no entra al build.
+# Copiar a la raíz publicada del hosting (public_html), junto al contenido
+# de build/client. NO está en public/, así que no entra al build.
 #
-# Equivale a customHttp.yml (Amplify) del proyecto anterior, con estos cambios:
-#  - Sin Cloudflare Turnstile ni YouTube: el sitio ya no los usa.
-#  - Sin dirección de ningún backend: el destino del formulario (si lo hay)
-#    viaja en la meta CSP de cada página, que se arma con VITE_FORM_URL al
-#    compilar. El navegador aplica la meta Y este encabezado a la vez.
 #  - Este encabezado NO lleva `default-src` ni `script-src`: los hashes de los
 #    scripts inline son por página y los agrega `pnpm build` en la meta CSP.
 #    Si se agregaran acá, bloquearían la hidratación del sitio.
@@ -28,77 +23,8 @@ AddDefaultCharset UTF-8
   Require all denied
 </FilesMatch>
 
-# --- HTTPS y rutas ------------------------------------------------------------
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-
-  # Fuerza HTTPS (también detrás de un proxy que informe X-Forwarded-Proto).
-  RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-  # Archivos con hash de compilación (JS, CSS, fuentes): caché inmutable.
-  RewriteRule ^assets/[^/]+\.(js|css|woff2?)$ - [E=ASSET_IMMUTABLE:1]
-  # Fotos y logos de public/assets/ (sin hash en el nombre): caché moderada.
-  RewriteRule ^assets/.+\.(webp|png|jpe?g|svg)$ - [E=ASSET_MEDIA:1]
-</IfModule>
-
-# Las rutas /es/... y /en/... existen como carpetas con su index.html
-# (prerender), así que Apache las sirve directo, con o sin barra final.
-# Cualquier otra dirección responde 404 con la página de "no encontrada".
-ErrorDocument 404 /__spa-fallback.html
-
-# --- Encabezados de seguridad -------------------------------------------------
-<IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
-  Header always set Cross-Origin-Opener-Policy "same-origin"
-  Header always set Content-Security-Policy "style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
-
-  # --- Caché ------------------------------------------------------------------
-  # El HTML siempre se revalida; lo que él referencia está versionado por hash.
-  <FilesMatch "\.html$">
-    Header set Cache-Control "public, max-age=0, must-revalidate"
-  </FilesMatch>
-  Header set Cache-Control "public, max-age=31536000, immutable" env=ASSET_IMMUTABLE
-  Header set Cache-Control "public, max-age=604800" env=ASSET_MEDIA
-</IfModule>
-
-# --- Compresión ---------------------------------------------------------------
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
-  AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
-  AddOutputFilterByType DEFLATE application/manifest+json image/svg+xml application/xml
-</IfModule>
-# =============================================================================
-# .htaccess para Apache (Towebs) — Construcciones La Plata S.A.
-#
-# Copiar este archivo a la raíz publicada del hosting (public_html), junto al
-# contenido de build/client. NO está en public/, así que no entra al build.
-#
-# Equivale a customHttp.yml (Amplify) del proyecto anterior, con estos cambios:
-#  - Sin Cloudflare Turnstile ni YouTube: el sitio ya no los usa.
-#  - Sin dirección de ningún backend: el destino del formulario (si lo hay)
-#    viaja en la meta CSP de cada página, que se arma con VITE_FORM_URL al
-#    compilar. El navegador aplica la meta Y este encabezado a la vez.
-#  - Este encabezado NO lleva `default-src` ni `script-src`: los hashes de los
-#    scripts inline son por página y los agrega `pnpm build` en la meta CSP.
-#    Si se agregaran acá, bloquearían la hidratación del sitio.
-# =============================================================================
-
-Options -Indexes -MultiViews
-DirectoryIndex index.html
-DirectorySlash On
-
-# --- Tipos de archivo ---------------------------------------------------------
-AddType image/webp .webp
-AddType application/manifest+json .webmanifest
-AddDefaultCharset UTF-8
-
-# --- No servir archivos ocultos (salvo .well-known) ---------------------------
-<FilesMatch "^\.(?!well-known)">
+# --- No servir archivos que no deben ser públicos ----------------------------
+<FilesMatch "\.(map|env|log|sql|bak|md)$">
   Require all denied
 </FilesMatch>
 
@@ -106,10 +32,14 @@ AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Fuerza HTTPS (también detrás de un proxy que informe X-Forwarded-Proto).
-  RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # ACTIVAR SOLO DESPUÉS DE PROBAR https://clp.com.ar EN EL HOSTING.
+  # Solo para clp.com.ar (clpsa.com.ar todavía no tiene certificado).
+  # No toca /.well-known/ para no romper la renovación del certificado.
+  # RewriteCond %{HTTPS} !=on
+  # RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  # RewriteCond %{REQUEST_URI} !^/\.well-known/
+  # RewriteCond %{HTTP_HOST} ^(www\.)?clp\.com\.ar$ [NC]
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   # Archivos con hash de compilación (JS, CSS, fuentes): caché inmutable.
   RewriteRule ^assets/[^/]+\.(js|css|woff2?)$ - [E=ASSET_IMMUTABLE:1]
@@ -118,13 +48,17 @@ AddDefaultCharset UTF-8
 </IfModule>
 
 # Las rutas /es/... y /en/... existen como carpetas con su index.html
-# (prerender), así que Apache las sirve directo, con o sin barra final.
-# Cualquier otra dirección responde 404 con la página de "no encontrada".
+# (prerender). Cualquier otra dirección responde 404 con la página de
+# "no encontrada".
 ErrorDocument 404 /__spa-fallback.html
 
 # --- Encabezados de seguridad -------------------------------------------------
 <IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  # ACTIVAR AL FINAL, con la redirección a https ya probada.
+  # Empezar con max-age=300 y subir de a poco (86400, etc.).
+  # NO usar includeSubDomains ni preload.
+  # Header always set Strict-Transport-Security "max-age=300"
+
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
