@@ -1,9 +1,9 @@
-import { About } from '~/components/sections/about';
-import { Clients } from '~/components/sections/clients';
-import { Contact } from '~/components/sections/contact';
 import { Hero } from '~/components/sections/hero';
-import { Obras } from '~/components/sections/obras';
-import { Services } from '~/components/sections/services';
+import { HomeAbout } from '~/components/sections/home-about';
+import { HomeClients } from '~/components/sections/home-clients';
+import { HomeContact } from '~/components/sections/home-contact';
+import { HomeObras } from '~/components/sections/home-obras';
+import { HomeServices } from '~/components/sections/home-services';
 import { JsonLd } from '~/components/seo/json-ld';
 import { env, hasContactEmail } from '~/lib/env';
 import { baseLocale, isLocale } from '~/lib/i18n/locales';
@@ -39,11 +39,11 @@ export default function Home({ params }: Route.ComponentProps) {
       />
       <JsonLd schema={websiteSchema(locale)} />
       <Hero />
-      <About />
-      <Obras />
-      <Services />
-      <Clients />
-      <Contact />
+      <HomeAbout />
+      <HomeServices />
+      <HomeObras />
+      <HomeClients />
+      <HomeContact />
     </>
   );
 }

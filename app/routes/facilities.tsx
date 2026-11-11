@@ -1,4 +1,4 @@
-import { PageShell } from '~/components/layout/page-shell';
+import { Facilities } from '~/components/sections/facilities';
 import { baseLocale, isLocale } from '~/lib/i18n/locales';
 import { pageMeta } from '~/lib/seo';
 import { m } from '~/paraglide/messages';
@@ -17,5 +17,5 @@ export function meta({ params }: Route.MetaArgs) {
 }
 
 export default function FacilitiesPage() {
-  return <PageShell title={m.page_facilities_title()} body={m.page_facilities_body()} />;
+  return <Facilities />;
 }

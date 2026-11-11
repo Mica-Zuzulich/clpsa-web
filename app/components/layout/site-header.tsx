@@ -1,5 +1,5 @@
 import { ChevronDown, Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 
 import { LocaleSwitcher } from '~/components/i18n/locale-switcher';
@@ -32,11 +32,38 @@ function stripTrailingSlash(pathname: string) {
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const locale = localeFromPathname(pathname);
   const current = stripTrailingSlash(pathname);
   const isHome = current === localizePath('/', locale);
   const scrolled = useScrolledPast(SCROLL_THRESHOLD);
+
+  // Cierra el desplegable al navegar: se ajusta el estado durante el render
+  // al cambiar la ruta (patrón de React), sin pasar por un efecto.
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
+    setOpenDropdown(null);
+  }
+
+  useEffect(() => {
+    if (!openDropdown) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) setOpenDropdown(null);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenDropdown(null);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [openDropdown]);
+
   // Transparente con texto blanco sobre la portada del home; sólido al hacer
   // scroll. En las páginas internas no hay portada oscura, así que arranca sólido.
   const solid = scrolled || !isHome || menuOpen;
@@ -60,38 +87,64 @@ export function SiteHeader() {
           <Logo variant={solid ? 'default' : 'clear'} />
         </Link>
 
-        <nav aria-label={m.nav_main_label()} className="hidden xl:block">
+        <nav ref={navRef} aria-label={m.nav_main_label()} className="hidden xl:block">
           <ul className="flex items-center gap-7">
             {NAV_ITEMS.map((item) => {
               const href = localizePath(item.path, locale);
               const isActive = current === href;
+              const isOpen = openDropdown === item.path;
               return (
-                <li key={item.path} className="group relative">
-                  <Link
-                    to={href}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={cn(
-                      'flex items-center gap-1 py-6 font-display text-[15px] font-semibold transition-colors hover:text-brand-500',
-                      isActive && 'text-brand-500'
-                    )}
-                  >
-                    {item.label()}
-                    {item.children ? <ChevronDown className="h-3.5 w-3.5" aria-hidden /> : null}
-                  </Link>
+                <li key={item.path} className="relative">
                   {item.children ? (
-                    <ul className="invisible absolute top-full left-0 z-50 min-w-56 border-t-2 border-brand-500 bg-brand-950 py-3 text-white opacity-0 shadow-xl transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                      {item.children.map((child) => (
-                        <li key={child.suffix}>
-                          <Link
-                            to={`${href}${child.suffix}`}
-                            className="block px-6 py-2.5 text-sm text-white/85 transition-colors hover:bg-white/5 hover:text-brand-400"
-                          >
-                            {child.label()}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenDropdown((open) => (open === item.path ? null : item.path))
+                        }
+                        aria-expanded={isOpen}
+                        aria-haspopup="true"
+                        aria-controls={`dropdown-${item.path}`}
+                        className={cn(
+                          'flex items-center gap-1 py-6 font-display text-[15px] font-semibold transition-colors hover:text-brand-500',
+                          (isActive || isOpen) && 'text-brand-700'
+                        )}
+                      >
+                        {item.label()}
+                        <ChevronDown
+                          className={cn('h-3.5 w-3.5 transition-transform', isOpen && 'rotate-180')}
+                          aria-hidden
+                        />
+                      </button>
+                      <ul
+                        id={`dropdown-${item.path}`}
+                        hidden={!isOpen}
+                        className="absolute top-full left-0 z-50 min-w-56 border-t-2 border-brand-500 bg-brand-950 py-3 text-white shadow-xl"
+                      >
+                        {item.children.map((child) => (
+                          <li key={child.suffix}>
+                            <Link
+                              to={`${href}${child.suffix}`}
+                              className="block px-6 py-2.5 text-sm text-white/85 transition-colors hover:bg-white/5 hover:text-brand-400"
+                            >
+                              {child.label()}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    <Link
+                      to={href}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={cn(
+                        'flex items-center gap-1 py-6 font-display text-[15px] font-semibold transition-colors hover:text-brand-500',
+                        isActive && 'text-brand-700'
+                      )}
+                    >
+                      {item.label()}
+                    </Link>
+                  )}
                 </li>
               );
             })}

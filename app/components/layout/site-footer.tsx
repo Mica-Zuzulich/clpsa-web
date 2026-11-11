@@ -29,26 +29,22 @@ export function SiteFooter() {
             <h3 className={HEADING}>{m.footer_office_heading()}</h3>
             <p className={`${TEXT} mt-4`}>{m.footer_office_address()}</p>
             <ul className={`${TEXT} mt-4 space-y-2`}>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
-                {hasContactPhone ? (
+              {hasContactPhone ? (
+                <li className="flex items-center gap-2">
+                  <Phone className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
                   <a href={`tel:${env.VITE_CONTACT_PHONE.replace(/[^+\d]/g, '')}`} className={LINK}>
                     {env.VITE_CONTACT_PHONE}
                   </a>
-                ) : (
-                  env.VITE_CONTACT_PHONE
-                )}
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
-                {hasContactEmail ? (
+                </li>
+              ) : null}
+              {hasContactEmail ? (
+                <li className="flex items-center gap-2">
+                  <Mail className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
                   <a href={`mailto:${env.VITE_CONTACT_EMAIL}`} className={LINK}>
                     {env.VITE_CONTACT_EMAIL}
                   </a>
-                ) : (
-                  env.VITE_CONTACT_EMAIL
-                )}
-              </li>
+                </li>
+              ) : null}
             </ul>
           </div>
 

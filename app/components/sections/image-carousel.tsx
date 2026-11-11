@@ -4,13 +4,45 @@ import { useCallback, useEffect, useState } from 'react';
 import { cn } from '~/lib/utils';
 import { m } from '~/paraglide/messages';
 
-// Panorámicas de obra, sin personas reconocibles (public/assets/obras/).
-const SLIDES = [
-  { src: '/assets/obras/caps-tigre/01.webp' },
-  { src: '/assets/obras/hosp-iriarte/03.webp' },
-  { src: '/assets/obras/resonador-hops-belgrano/03.webp' },
-  { src: '/assets/obras/arba-moron/03.webp' },
+// Fotos de obra sin personas reconocibles (public/assets/portada/). Cada una
+// tiene un WebP por ancho disponible; `position` es el object-position del
+// recorte panorámico, para que no se corte lo importante.
+type Slide = {
+  name: string;
+  widths: number[];
+  /** Ancho x alto de la imagen más grande (reserva el espacio y evita saltos). */
+  size: [number, number];
+  position: string;
+  alt: () => string;
+};
+
+const SLIDES: Slide[] = [
+  {
+    name: 'durazno',
+    widths: [1280],
+    size: [1280, 960],
+    position: '60% 60%',
+    alt: () => m.hero_slide_1_alt(),
+  },
+  {
+    name: 'monte-hermoso',
+    widths: [1280],
+    size: [1280, 960],
+    position: '50% 65%',
+    alt: () => m.hero_slide_2_alt(),
+  },
+  {
+    name: 'cementerio',
+    widths: [1280],
+    size: [1280, 720],
+    position: '50% 40%',
+    alt: () => m.hero_slide_3_alt(),
+  },
 ];
+
+const slideSrc = (slide: Slide, width: number) => `/assets/portada/${slide.name}-${width}.webp`;
+const slideSrcSet = (slide: Slide) =>
+  slide.widths.map((width) => `${slideSrc(slide, width)} ${width}w`).join(', ');
 
 const AUTOPLAY_INTERVAL = 6000;
 
@@ -39,11 +71,14 @@ export function ImageCarousel() {
     <div className="absolute inset-0 z-0 overflow-hidden">
       {SLIDES.map((slide, i) => (
         <img
-          key={slide.src}
-          src={slide.src}
-          alt={m.carousel_slide_alt({ index: i + 1 })}
-          width={1920}
-          height={1080}
+          key={slide.name}
+          src={slideSrc(slide, Math.max(...slide.widths))}
+          srcSet={slideSrcSet(slide)}
+          sizes="100vw"
+          alt={slide.alt()}
+          width={slide.size[0]}
+          height={slide.size[1]}
+          style={{ objectPosition: slide.position }}
           loading={i === 0 ? 'eager' : 'lazy'}
           fetchPriority={i === 0 ? 'high' : 'auto'}
           aria-hidden={i !== index}
@@ -57,7 +92,7 @@ export function ImageCarousel() {
       <div className="absolute inset-x-0 bottom-20 z-10 flex justify-center gap-2">
         {SLIDES.map((slide, i) => (
           <button
-            key={slide.src}
+            key={slide.name}
             type="button"
             onClick={() => goTo(i)}
             aria-label={m.carousel_go_to_slide({ index: i + 1 })}

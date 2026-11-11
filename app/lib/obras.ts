@@ -1,7 +1,7 @@
 import type { CategoryId } from '~/lib/taxonomy';
 
 /**
- * Obras destacadas del inicio. Nombres, lugares y años tomados del brochure
+ * Obras destacadas del inicio (4). `cover` es una foto distinta de la portada que la página Obras usa para la misma obra. Nombres, lugares y años tomados del brochure
  * (ver datos-cliente.md). Las fotos están en public/assets/obras/<slug>/.
  */
 export type FeaturedObra = {
@@ -21,7 +21,7 @@ export const FEATURED_OBRAS: FeaturedObra[] = [
     name: 'CAPS La Rotonda',
     place: 'Florencio Varela',
     year: 2024,
-    cover: '01.webp',
+    cover: '02.webp',
     photos: 4,
   },
   {
@@ -29,7 +29,7 @@ export const FEATURED_OBRAS: FeaturedObra[] = [
     name: 'Puesta en valor Edificio ARBA',
     place: 'Morón',
     year: 2025,
-    cover: '01.webp',
+    cover: '02.webp',
     photos: 4,
   },
   {
@@ -37,7 +37,7 @@ export const FEATURED_OBRAS: FeaturedObra[] = [
     name: 'Resonador Hospital Belgrano',
     place: 'General San Martín',
     year: 2024,
-    cover: '01.webp',
+    cover: '02.webp',
     photos: 4,
   },
   {
@@ -45,24 +45,8 @@ export const FEATURED_OBRAS: FeaturedObra[] = [
     name: 'Reserva Natural El Durazno',
     place: 'Marcos Paz',
     year: 2025,
-    cover: '02.webp',
-    photos: 4,
-  },
-  {
-    slug: 'imp-y-eb-monte-hermoso',
-    name: 'Estación de bombeo de líquidos cloacales',
-    place: 'Monte Hermoso',
-    year: 2024,
     cover: '01.webp',
     photos: 4,
-  },
-  {
-    slug: 'hotel-provincial',
-    name: 'Fachadas del Hotel Provincial',
-    place: 'Mar del Plata',
-    year: 2005,
-    cover: '01.webp',
-    photos: 1,
   },
 ];
 

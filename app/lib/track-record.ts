@@ -33,14 +33,14 @@ export const TRACK_RECORD: TrackRecordEntry[] = [
     obraSlug: 'arba-moron',
   },
   {
-    name: 'Módulo de detención anexo a la Unidad Penal Nº 28',
+    name: 'Módulo de detención para internos anexo a unidad penal Nro. 28',
     place: 'Magdalena Este',
     year: 1998,
     category: 'architecture',
   },
   {
-    name: 'Escuela Primaria Nº 84 B° Los Hornos, Cuartel V',
-    place: 'Moreno',
+    name: 'Construcción Escuela Primaria N° 84 B° Los Hornos',
+    place: 'Cuartel V, Moreno',
     year: 2019,
     category: 'architecture',
   },
@@ -54,30 +54,40 @@ export const TRACK_RECORD: TrackRecordEntry[] = [
   },
 
   // --- Restauración ---
-  { name: 'Catedral de La Plata', place: 'La Plata', year: 1999, category: 'restoration' },
-  { name: 'Cementerio Municipal', place: 'La Plata', year: 1999, category: 'restoration' },
   {
-    name: 'Casa del Puente',
+    name: 'Restauración Catedral de La Plata',
+    place: 'La Plata',
+    year: 1999,
+    category: 'restoration',
+  },
+  {
+    name: 'Restauración Cementerio Municipal',
+    place: 'La Plata',
+    year: 1999,
+    category: 'restoration',
+  },
+  {
+    name: 'Restauración y puesta en valor Casa del Puente',
     place: 'Mar del Plata',
     year: 2009,
     category: 'restoration',
     obraSlug: 'casa-del-puente',
   },
   {
-    name: 'Fachadas del Hotel Provincial',
+    name: 'Consolidación y puesta en valor de las fachadas del Hotel Provincial',
     place: 'Mar del Plata',
     year: 2005,
     category: 'restoration',
     obraSlug: 'hotel-provincial',
   },
   {
-    name: 'Cementerio Municipal (construcción y parquización)',
+    name: 'Cementerio Municipal, construcción y parquización',
     place: 'Guernica',
     year: 1999,
     category: 'restoration',
   },
   {
-    name: 'Instituto Unzué',
+    name: 'Restauración y puesta en valor Instituto Unzué',
     place: 'Mar del Plata',
     year: 2016,
     category: 'restoration',
@@ -86,7 +96,7 @@ export const TRACK_RECORD: TrackRecordEntry[] = [
 
   // --- Ingeniería hidráulica ---
   {
-    name: 'Reacondicionamiento y adaptación de la estación de bombeo principal de líquidos cloacales',
+    name: 'Reacondicionamiento y adaptación de Estación de Bombeo Principal de Líquidos Cloacales',
     place: 'Monte Hermoso',
     year: 2024,
     category: 'hydraulic',
@@ -94,31 +104,31 @@ export const TRACK_RECORD: TrackRecordEntry[] = [
   },
   // [CONFIRMAR] que la galería "RSC Las Heras" es esta obra (el nombre de la carpeta no lo dice).
   {
-    name: 'Desagües cloacales Zona 6',
+    name: 'Desagües Cloacales Zona 6',
     place: 'General Las Heras',
     year: 2024,
     category: 'hydraulic',
     obraSlug: 'rsc-las-heras',
   },
-  { name: 'Desagües pluviales, Cuenca Zoológico', year: 2019, category: 'hydraulic' },
+  { name: 'Desagües pluviales Cuenca Zoológico', year: 2019, category: 'hydraulic' },
   {
     name: 'Limpieza y adecuación Las Marianas y alcantarillas de hormigón',
     year: 2005,
     category: 'hydraulic',
   },
-  { name: 'Limpieza de puentes, Río Luján (Ruta 9)', year: 2016, category: 'hydraulic' },
+  { name: 'Limpieza de puentes, Río Luján, Ruta 9', year: 2016, category: 'hydraulic' },
   { name: 'Limpieza canal El Pompeyo', year: 2004, category: 'hydraulic' },
 
   // --- Ingeniería vial ---
   // [CONFIRMAR] que la galería "ruta-6" (foto rotulada "2003") es este Tramo 6 (2007): los años no coinciden.
   {
-    name: 'Ruta provincial Nº 6, Tramo 6, Secciones I y II',
+    name: 'Ruta provincial N° 6, Tramo 6 I, Sección I y II',
     year: 2007,
     category: 'road',
     obraSlug: 'ruta-6',
   },
   {
-    name: 'Calle peatonal (pavimentos, veredas y desagües)',
+    name: 'Calle peatonal: pavimentos, veredas y desagües',
     place: 'Junín',
     year: 2005,
     category: 'road',
@@ -133,7 +143,7 @@ export const TRACK_RECORD: TrackRecordEntry[] = [
     obraSlug: 'reserva-el-durazno',
   },
   {
-    name: 'Parque Público Ciudad Universitaria (Plaza de la Memoria)',
+    name: 'Parque Público Ciudad Universitaria, Plaza de la Memoria',
     place: 'CABA',
     year: 2001,
     category: 'public-spaces',
@@ -141,7 +151,7 @@ export const TRACK_RECORD: TrackRecordEntry[] = [
 
   // --- Desarrollos inmobiliarios ---
   {
-    name: 'Edificio de viviendas, Calle 10 esq. 56',
+    name: 'Edificio de viviendas, Calle 10 esquina 56',
     place: 'La Plata',
     year: 2002,
     category: 'real-estate',
@@ -155,7 +165,7 @@ export const TRACK_RECORD: TrackRecordEntry[] = [
     obraSlug: 'edif-nunez',
   },
   {
-    name: 'Edificio Calle 9 Nº 1338',
+    name: 'Edificio Calle 9 N° 1338',
     place: 'La Plata',
     year: 2017,
     category: 'real-estate',

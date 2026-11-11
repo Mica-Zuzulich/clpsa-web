@@ -17,9 +17,5 @@ export function meta({ params }: Route.MetaArgs) {
 }
 
 export default function ContactPage() {
-  return (
-    <div className="pt-20">
-      <Contact />
-    </div>
-  );
+  return <Contact />;
 }

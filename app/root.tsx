@@ -29,11 +29,6 @@ export function Layout({ children }: { children: ReactNode }) {
   setPrerenderLocale(locale);
 
   return (
-    // Not forcing `.dark` here anymore: every section already paints its own
-    // explicit background (hero/footer dark, services/industries/etc light),
-    // so the global dark tokens only ever surfaced as a near-black body
-    // color showing through animation/layout gaps between sections. The
-    // `:root` (light) tokens are the real, coherent base theme.
     <html lang={locale} dir={getTextDirection()}>
       <head>
         <meta charSet="utf-8" />
@@ -43,9 +38,9 @@ export function Layout({ children }: { children: ReactNode }) {
           <meta httpEquiv="Content-Security-Policy" content={networkPolicy()} />
         ) : null}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" sizes="48x48" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
         <link rel="manifest" href="/site.webmanifest" />
         {/* Literal hex, not a var() reference — this meta tag is read by the
             browser chrome (status bar/tab color), not CSS, so it can't

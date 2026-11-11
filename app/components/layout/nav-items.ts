@@ -1,3 +1,4 @@
+import { isPageHidden } from '~/lib/pages.mjs';
 import { CATEGORIES } from '~/lib/taxonomy';
 import { m } from '~/paraglide/messages';
 
@@ -19,7 +20,7 @@ export type NavItem = {
  * Menú principal: cada ítem lleva a su propia página. Los submenús de Servicios
  * y Obras salen de la taxonomía única (app/lib/taxonomy.ts).
  */
-export const NAV_ITEMS: NavItem[] = [
+const ALL_NAV_ITEMS: NavItem[] = [
   { path: '/about', label: () => m.nav_company() },
   { path: '/clients', label: () => m.nav_clients() },
   { path: '/track-record', label: () => m.nav_track_record() },
@@ -30,11 +31,10 @@ export const NAV_ITEMS: NavItem[] = [
     label: () => m.nav_work(),
     children: [
       { label: () => m.nav_work_all(), suffix: '' },
-      { label: () => m.nav_work_featured_1(), suffix: '?obra=caps-la-rotonda' },
-      { label: () => m.nav_work_featured_2(), suffix: '?obra=arba-moron' },
-      { label: () => m.nav_work_featured_3(), suffix: '?obra=resonador-hops-belgrano' },
-      { label: () => m.nav_work_featured_4(), suffix: '?obra=reserva-el-durazno' },
-      { label: () => m.nav_work_featured_5(), suffix: '?obra=imp-y-eb-monte-hermoso' },
+      ...CATEGORIES.map((category) => ({
+        label: category.label,
+        suffix: `?cat=${category.id}`,
+      })),
     ],
   },
   {
@@ -47,3 +47,6 @@ export const NAV_ITEMS: NavItem[] = [
   },
   { path: '/contact', label: () => m.nav_contact() },
 ];
+
+/** Ítems visibles: los de páginas con `hidden: true` (app/lib/pages.mjs) no aparecen en el menú ni en el footer. */
+export const NAV_ITEMS: NavItem[] = ALL_NAV_ITEMS.filter((item) => !isPageHidden(item.path));

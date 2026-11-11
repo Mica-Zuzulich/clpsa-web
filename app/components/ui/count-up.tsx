@@ -1,11 +1,13 @@
 import { useReducedMotion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
-const DURATION_MS = 1600;
+import { cn } from '~/lib/utils';
+
+const DURATION_MS = 1500;
 
 /**
  * Número que sube desde 0 al entrar en pantalla. `value` es el texto final
- * (ej. "+45"); si no contiene dígitos (un marcador como "[—]") se muestra tal
+ * (ej. "+45") y se anima una sola vez, con easing suave (ease-out cúbico) y 1,5 s; si no contiene dígitos (un marcador como "[—]") se muestra tal
  * cual. Con "reducir movimiento" activo, o antes de hidratar, muestra el valor final.
  */
 export function CountUp({ value, className }: { value: string; className?: string }) {
@@ -13,21 +15,29 @@ export function CountUp({ value, className }: { value: string; className?: strin
   const target = match ? Number(match[2]) : null;
   const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
-  const [current, setCurrent] = useState(target);
+  // Avance de la animación; null = todavía no empezó (se muestra 0).
+  const [progress, setProgress] = useState<number | null>(null);
+  // Falso en el prerender y en el primer render del cliente: el número queda
+  // invisible (opacity 0) hasta que el JS esté listo, así no se ve el valor
+  // final, luego 0 y luego la subida.
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
     const el = ref.current;
     if (!el || target === null || reduceMotion) return;
 
     let frame = 0;
-    setCurrent(0);
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return;
       observer.disconnect();
       const start = performance.now();
       const tick = (now: number) => {
         const t = Math.min((now - start) / DURATION_MS, 1);
-        setCurrent(Math.round(target * (1 - (1 - t) ** 3)));
+        setProgress(Math.round(target * (1 - (1 - t) ** 3)));
         if (t < 1) frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
@@ -37,17 +47,28 @@ export function CountUp({ value, className }: { value: string; className?: strin
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
-      setCurrent(target);
     };
   }, [target, reduceMotion]);
 
-  if (!match || current === null) return <span className={className}>{value}</span>;
+  if (!match || target === null) return <span className={className}>{value}</span>;
 
+  // Con "reducir movimiento": valor final, sin animar.
+  const shown = reduceMotion ? target : (progress ?? 0);
+
+  // El número que sube se oculta a los lectores de pantalla (leerían valores
+  // intermedios); ellos reciben solo el valor final. Sin JavaScript, el
+  // <noscript> muestra el valor final encima del espacio que reserva el número.
   return (
-    <span ref={ref} className={className}>
-      {match[1]}
-      {current}
-      {match[3]}
+    <span ref={ref} className={cn('relative inline-block', className)}>
+      <span aria-hidden className={cn('tabular-nums', !hydrated && 'opacity-0')}>
+        {match[1]}
+        {shown}
+        {match[3]}
+      </span>
+      <noscript>
+        <span className="absolute inset-0 tabular-nums">{value}</span>
+      </noscript>
+      <span className="sr-only">{value}</span>
     </span>
   );
 }

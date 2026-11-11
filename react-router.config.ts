@@ -1,6 +1,7 @@
 import type { Config } from '@react-router/dev/config';
 
 import { locales } from './app/lib/i18n/locales';
+import { VISIBLE_PATHS } from './app/lib/pages.mjs';
 
 export default {
   ssr: false,
@@ -9,14 +10,7 @@ export default {
       '/',
       ...locales.flatMap((locale) => [
         `/${locale}`,
-        `/${locale}/services`,
-        `/${locale}/work`,
-        `/${locale}/about`,
-        `/${locale}/clients`,
-        `/${locale}/track-record`,
-        `/${locale}/facilities`,
-        `/${locale}/equipment`,
-        `/${locale}/contact`,
+        ...VISIBLE_PATHS.map((path) => `/${locale}${path}`),
       ]),
     ],
     // The active locale is module-level state during prerender (see

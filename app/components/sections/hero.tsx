@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { Container } from '~/components/layout/container';
 import { ImageCarousel } from '~/components/sections/image-carousel';
 import { pillButton } from '~/components/ui/button';
+import { CompanyStats } from '~/components/ui/company-stats';
 import { m } from '~/paraglide/messages';
 
 /** Hero a pantalla completa: fondo oscuro, texto centrado en trazo fino y botón redondeado. */
@@ -14,7 +15,10 @@ export function Hero() {
       className="relative flex min-h-[640px] items-center justify-center overflow-hidden bg-black pt-32 pb-24 md:h-screen"
     >
       <ImageCarousel />
-      <div aria-hidden className="absolute inset-0 z-0 bg-black/55" />
+      <div
+        aria-hidden
+        className="absolute inset-0 z-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75"
+      />
 
       <Container className="relative z-10 text-center">
         <p className="font-display text-lg text-white md:text-xl">{m.hero_eyebrow()}</p>
@@ -29,27 +33,7 @@ export function Hero() {
         <a href="#about" className={`${pillButton('accent')} mt-10`}>
           {m.hero_cta_secondary()}
         </a>
-        <dl className="mx-auto mt-12 flex max-w-md items-center justify-center gap-10 text-white">
-          <div>
-            <dt className="sr-only">{m.stat_years_label()}</dt>
-            <dd className="font-display text-4xl font-extrabold sm:text-5xl">
-              {m.stat_years_value()}
-              <span className="mt-1 block text-sm font-normal tracking-wide">
-                {m.stat_years_label()}
-              </span>
-            </dd>
-          </div>
-          <div aria-hidden className="h-14 w-px bg-white/40" />
-          <div>
-            <dt className="sr-only">{m.stat_works_label()}</dt>
-            <dd className="font-display text-4xl font-extrabold sm:text-5xl">
-              {m.stat_works_value()}
-              <span className="mt-1 block text-sm font-normal tracking-wide">
-                {m.stat_works_label()}
-              </span>
-            </dd>
-          </div>
-        </dl>
+        <CompanyStats className="mt-12 max-w-3xl" />
       </Container>
 
       <a

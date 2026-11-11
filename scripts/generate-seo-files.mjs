@@ -1,24 +1,15 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { VISIBLE_PATHS } from '../app/lib/pages.mjs';
 import { baseLocale, locales } from '../paraglide.config.mjs';
 
 const OUT_DIR = 'build/client';
 
 const siteUrl = (process.env.VITE_SITE_URL ?? 'http://localhost:5173').replace(/\/$/, '');
 
-/** Paths within each locale. Add entries here as routes are added. */
-const PATHS = [
-  '',
-  '/about',
-  '/clients',
-  '/track-record',
-  '/facilities',
-  '/equipment',
-  '/work',
-  '/services',
-  '/contact',
-];
+/** Paths within each locale; the page list (and its `hidden` flag) lives in app/lib/pages.mjs. */
+const PATHS = ['', ...VISIBLE_PATHS];
 
 function urlEntry(path) {
   // Every URL advertises all locale variants, which is what Google expects from

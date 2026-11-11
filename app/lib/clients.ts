@@ -42,7 +42,7 @@ export function clientSlug(name: string): string {
 
 export const PUBLIC_CLIENTS: Client[] = [
   // [CONFIRMAR] relación: el brochure ubica en CABA el Edificio Correa 2250 y el Parque Ciudad Universitaria; la foto de Núñez es solo por zona.
-  { name: 'Gobierno de la Ciudad de Buenos Aires', photo: 'edif-nunez/04.webp' },
+  { name: 'Gobierno de la Ciudad de Buenos Aires', photo: 'edif-nunez/02.webp' },
   // [CONFIRMAR] relación: obra pública provincial (hospital/CAPS), no indicada por nombre.
   { name: 'Gobierno de la Provincia de Buenos Aires', photo: 'caps-la-rotonda/01.webp' },
   { name: 'Gobierno de la Provincia del Neuquén' },
@@ -50,13 +50,13 @@ export const PUBLIC_CLIENTS: Client[] = [
   // [CONFIRMAR] relación: obra de red de agua en La Plata, cliente no indicado.
   { name: 'Municipalidad de La Plata', photo: 'recambio-red-agua-la-plata/01.webp' },
   // [CONFIRMAR] relación: obra de restauración en Mar del Plata (partido de General Pueyrredon), cliente no indicado.
-  { name: 'Municipalidad de General Pueyrredon', photo: 'hotel-provincial/01.webp' },
+  { name: 'Municipalidad de General Pueyrredon', photo: 'casa-del-puente/01.webp' },
   { name: 'Ministerio de Obras Públicas (Argentina)' },
   { name: 'Banco Provincia' },
   // [CONFIRMAR] que la obra "Puesta en valor Edificio ARBA" (Morón) es para este cliente.
   { name: 'ARBA', obra: 'arba-moron', photo: 'arba-moron/01.webp' },
   // [CONFIRMAR] relación: ABSA es agua y cloacas en Buenos Aires; la estación de bombeo de Monte Hermoso podría ser de otro cliente.
-  { name: 'ABSA', photo: 'imp-y-eb-monte-hermoso/01.webp' },
+  { name: 'ABSA', photo: 'imp-y-eb-monte-hermoso/02.webp' },
   { name: 'Comisión Nacional de Energía Atómica' },
   { name: 'OPISU' },
   { name: 'ComiRec (Comité de Cuenca del Río Reconquista)' },
@@ -73,3 +73,17 @@ export const PRIVATE_CLIENTS: Client[] = [
   { name: 'Pampa Energía', obra: 'muro-tk-pampa-energia', photo: 'muro-tk-pampa-energia/04.webp' },
   { name: 'Edelap' },
 ];
+
+/** Adelanto del inicio: unos pocos clientes; la lista completa está en la página Clientes. */
+const PREVIEW_NAMES = [
+  'Gobierno de la Ciudad de Buenos Aires',
+  'Gobierno de la Provincia de Buenos Aires',
+  'Municipalidad de La Plata',
+  'ARBA',
+  'Pampa Energía',
+  'Edelap',
+];
+
+export const PREVIEW_CLIENTS: Client[] = [...PUBLIC_CLIENTS, ...PRIVATE_CLIENTS].filter((client) =>
+  PREVIEW_NAMES.includes(client.name)
+);

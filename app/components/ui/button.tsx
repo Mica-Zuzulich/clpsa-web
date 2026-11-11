@@ -38,6 +38,6 @@ export function Button({ className, variant, size, ...props }: ButtonProps) {
 export function pillButton(tone: 'accent' | 'dark' = 'accent') {
   return cn(
     'inline-flex items-center justify-center rounded-full px-9 py-3.5 font-display text-[13px] font-bold tracking-wider whitespace-nowrap uppercase text-white transition-colors',
-    tone === 'accent' ? 'bg-brand-500 hover:bg-brand-700' : 'bg-brand-950 hover:bg-brand-900'
+    tone === 'accent' ? 'bg-brand-700 hover:bg-brand-800' : 'bg-brand-950 hover:bg-brand-900'
   );
 }

@@ -2,6 +2,8 @@ import { useSyncExternalStore } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 
 import { Container } from '~/components/layout/container';
+import { Reveal } from '~/components/ui/reveal';
+import { PageHero } from '~/components/ui/page-hero';
 import { localeFromPathname, localizePath } from '~/lib/i18n/runtime';
 import { CATEGORIES, categoryLabel, isCategoryId, type CategoryId } from '~/lib/taxonomy';
 import { TRACK_RECORD, type TrackRecordEntry } from '~/lib/track-record';
@@ -11,26 +13,41 @@ import { m } from '~/paraglide/messages';
 type Filter = 'all' | CategoryId;
 
 function Row({ entry, workPath }: { entry: TrackRecordEntry; workPath: string }) {
-  const detail = [entry.place, entry.year].filter(Boolean).join(', ');
-
   return (
-    <li className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-brand-950/15 py-4">
-      <div className="min-w-0 flex-1 basis-80">
-        <p className="font-display text-lg font-bold text-brand-950">{entry.name}</p>
-        {detail ? <p className="mt-0.5 text-sm text-charcoal">{detail}</p> : null}
+    <li className="group grid grid-cols-[4.75rem_1fr] transition-colors hover:bg-ink-50 sm:grid-cols-[8rem_1fr]">
+      <p
+        className={cn(
+          'py-5 pr-4 text-right font-display leading-none font-extrabold sm:py-6 sm:pr-6',
+          entry.year ? 'text-3xl text-brand-500 sm:text-5xl' : 'text-3xl text-brand-500/40'
+        )}
+      >
+        {entry.year ?? <span aria-hidden>—</span>}
+      </p>
+      <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-l-2 border-brand-500/30 py-5 pl-6 transition-colors group-hover:border-brand-500 sm:py-6 sm:pl-8">
+        <span
+          aria-hidden
+          className="absolute top-7 -left-[7px] h-3 w-3 rotate-45 bg-brand-500 transition-transform group-hover:scale-125 sm:top-8"
+        />
+        <div className="min-w-0 flex-1 basis-72">
+          <p className="font-display text-lg font-bold text-brand-950 sm:text-xl">{entry.name}</p>
+          {entry.place ? <p className="mt-1 text-sm text-charcoal">{entry.place}</p> : null}
+        </div>
+        {entry.obraSlug ? (
+          <Link
+            to={`${workPath}?obra=${entry.obraSlug}`}
+            aria-label={m.track_view_work_label({ name: entry.name })}
+            className="font-display text-sm font-bold tracking-wider text-brand-700 uppercase underline-offset-4 hover:underline"
+          >
+            {m.track_view_work()}
+          </Link>
+        ) : null}
       </div>
-      {entry.obraSlug ? (
-        <Link
-          to={`${workPath}?obra=${entry.obraSlug}`}
-          aria-label={m.track_view_work_label({ name: entry.name })}
-          className="font-display text-sm font-bold tracking-wider text-brand-500 uppercase underline-offset-4 hover:underline"
-        >
-          {m.track_view_work()}
-        </Link>
-      ) : null}
     </li>
   );
 }
+
+/** Más recientes primero; las obras sin año (el brochure no lo indica) van al final del grupo. */
+const byYearDesc = (a: TrackRecordEntry, b: TrackRecordEntry) => (b.year ?? 0) - (a.year ?? 0);
 
 /** Registro escrito de obras, agrupado por servicio y filtrable (?cat=<id>). */
 export function TrackRecord() {
@@ -55,7 +72,7 @@ export function TrackRecord() {
 
   const groups = CATEGORIES.filter((c) => filter === 'all' || c.id === filter).map((c) => ({
     category: c,
-    entries: TRACK_RECORD.filter((entry) => entry.category === c.id),
+    entries: TRACK_RECORD.filter((entry) => entry.category === c.id).sort(byYearDesc),
   }));
   const total = groups.reduce((sum, g) => sum + g.entries.length, 0);
   const filters: { id: Filter; label: string }[] = [
@@ -66,17 +83,11 @@ export function TrackRecord() {
 
   return (
     <>
-      <section className="bg-brand-950 pt-36 pb-16 text-white md:pt-44">
-        <Container className="max-w-7xl">
-          <div aria-hidden className="h-[3px] w-16 bg-brand-500" />
-          <h1 className="mt-5 text-4xl font-extralight sm:text-5xl md:text-6xl">
-            <strong className="font-extrabold">{m.page_track_record_title()}</strong>
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/85">
-            {m.page_track_record_body()}
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        title={m.page_track_record_title()}
+        subtitle={m.page_track_record_body()}
+        image="/assets/obras/cp-madariaga/03.webp"
+      />
 
       <section className="bg-white py-16 md:py-24">
         <Container className="max-w-5xl">
@@ -106,16 +117,24 @@ export function TrackRecord() {
             </p>
           </div>
 
-          <div className="mt-12 space-y-14">
+          <div className="mt-14 space-y-16">
             {groups.map(({ category, entries }) => (
               <section key={category.id} aria-labelledby={`track-${category.id}`}>
-                <h2
-                  id={`track-${category.id}`}
-                  className="font-display text-sm font-semibold tracking-[0.2em] text-brand-500 uppercase"
+                <Reveal>
+                  <div className="flex items-center gap-5 bg-brand-950 px-6 py-5 text-white">
+                    <span aria-hidden className="h-10 w-[3px] shrink-0 bg-brand-500" />
+                    <h2
+                      id={`track-${category.id}`}
+                      className="font-display text-2xl font-extrabold sm:text-3xl"
+                    >
+                      {categoryLabel(category.id)}
+                    </h2>
+                  </div>
+                </Reveal>
+                <ul
+                  aria-label={m.track_list_label({ category: categoryLabel(category.id) })}
+                  className="divide-y divide-brand-950/10 border-b border-brand-950/10"
                 >
-                  {categoryLabel(category.id)}
-                </h2>
-                <ul aria-label={m.track_list_label({ category: categoryLabel(category.id) })}>
                   {entries.map((entry) => (
                     <Row key={entry.name} entry={entry} workPath={workPath} />
                   ))}

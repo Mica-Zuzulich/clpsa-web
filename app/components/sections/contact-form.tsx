@@ -186,7 +186,7 @@ export function ContactForm() {
           whileTap={shouldReduceMotion ? undefined : tapScale}
           className="flex w-full items-center justify-center gap-2 rounded-full py-3.5 font-label text-sm font-semibold tracking-wide text-white uppercase shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           style={{
-            background: 'linear-gradient(135deg, var(--color-flame-400), var(--color-flame-500))',
+            background: 'linear-gradient(135deg, var(--color-flame-400), var(--color-brand-500))',
           }}
         >
           {mutation.isPending ? (
