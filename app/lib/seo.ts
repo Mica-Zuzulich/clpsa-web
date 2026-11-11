@@ -33,12 +33,14 @@ export function pageMeta({
   const canonical = absolute(`/${locale}${path}`);
   const ogImage = absolute(OG_IMAGE_PATH);
 
-  // Lowercase `hreflang`, not React's `hrefLang`: React Router emits meta
-  // descriptor keys verbatim rather than normalising them as DOM props.
+  // `hrefLang` (camelCase): React Router spreads each descriptor onto a JSX
+  // <link>, and React DOM warns on a lowercase `hreflang` prop. The prerendered
+  // HTML therefore has `hrefLang="…"`, which is the same attribute (HTML
+  // attribute names are case-insensitive).
   const alternates: MetaDescriptor[] = locales.map((alternate) => ({
     tagName: 'link',
     rel: 'alternate',
-    hreflang: alternate,
+    hrefLang: alternate,
     href: absolute(`/${alternate}${path}`),
   }));
 
@@ -50,7 +52,7 @@ export function pageMeta({
     {
       tagName: 'link',
       rel: 'alternate',
-      hreflang: 'x-default',
+      hrefLang: 'x-default',
       href: absolute(`/${baseLocale}${path}`),
     },
 

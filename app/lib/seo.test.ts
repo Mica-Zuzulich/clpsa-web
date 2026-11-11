@@ -23,13 +23,13 @@ describe('pageMeta', () => {
     expect(alternates).toHaveLength(locales.length + 1);
   });
 
-  // React Router emits descriptor keys verbatim, so a React-style `hrefLang`
-  // would reach the HTML uppercased and trip case-sensitive SEO auditors.
-  it('uses lowercase hreflang', () => {
+  // Descriptors are spread onto a JSX <link>, where the prop is `hrefLang`
+  // (a lowercase `hreflang` makes React DOM warn in the console).
+  it('uses the JSX prop hrefLang', () => {
     const alternates = findLink(meta, (tag) => (tag as { rel: string }).rel === 'alternate');
     for (const tag of alternates) {
-      expect(tag).toHaveProperty('hreflang');
-      expect(tag).not.toHaveProperty('hrefLang');
+      expect(tag).toHaveProperty('hrefLang');
+      expect(tag).not.toHaveProperty('hreflang');
     }
   });
 
