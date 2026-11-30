@@ -11,6 +11,7 @@ export default {
       ...locales.flatMap((locale) => [
         `/${locale}`,
         ...VISIBLE_PATHS.map((path) => `/${locale}${path}`),
+        `/${locale}/gracias`,
       ]),
     ],
     // The active locale is module-level state during prerender (see

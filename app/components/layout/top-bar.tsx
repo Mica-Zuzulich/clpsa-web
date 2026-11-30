@@ -1,6 +1,12 @@
 import { Mail, Phone } from 'lucide-react';
 
-import { env, hasContactEmail, hasContactPhone } from '~/lib/env';
+import {
+  contactEmailHref,
+  contactPhoneHref,
+  env,
+  hasContactEmail,
+  hasContactPhone,
+} from '~/lib/env';
 import { m } from '~/paraglide/messages';
 
 /** Teléfono y email alineados a la derecha, sobre el header (como la referencia). */
@@ -12,10 +18,7 @@ export function TopBar() {
           <Phone className="h-3.5 w-3.5 text-brand-500" aria-hidden />
           <span className="sr-only">{m.topbar_phone_label()}: </span>
           {hasContactPhone ? (
-            <a
-              href={`tel:${env.VITE_CONTACT_PHONE.replace(/[^+\d]/g, '')}`}
-              className="transition-colors hover:text-brand-300"
-            >
+            <a href={contactPhoneHref} className="transition-colors hover:text-brand-300">
               {env.VITE_CONTACT_PHONE}
             </a>
           ) : (
@@ -26,10 +29,7 @@ export function TopBar() {
           <Mail className="h-3.5 w-3.5 text-brand-500" aria-hidden />
           <span className="sr-only">{m.topbar_email_label()}: </span>
           {hasContactEmail ? (
-            <a
-              href={`mailto:${env.VITE_CONTACT_EMAIL}`}
-              className="transition-colors hover:text-brand-300"
-            >
+            <a href={contactEmailHref} className="transition-colors hover:text-brand-300">
               {env.VITE_CONTACT_EMAIL}
             </a>
           ) : (

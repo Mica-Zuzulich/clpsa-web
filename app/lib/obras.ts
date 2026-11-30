@@ -1,14 +1,15 @@
 import type { CategoryId } from '~/lib/taxonomy';
 
 /**
- * Obras destacadas del inicio (4). `cover` es una foto distinta de la portada que la página Obras usa para la misma obra. Nombres, lugares y años tomados del brochure
- * (ver datos-cliente.md). Las fotos están en public/assets/obras/<slug>/.
+ * Obras destacadas del inicio (4). `cover` es una foto distinta de la portada que la página Obras usa para la misma obra. Nombres, lugares y años tomados del brochure.
+ * Las fotos están en public/assets/obras/<slug>/.
  */
 export type FeaturedObra = {
   slug: string;
   name: string;
-  place: string;
-  year: number;
+  /** Opcional: algunas obras no tienen lugar o año confirmado. */
+  place?: string;
+  year?: number;
   /** Archivo dentro de public/assets/obras/<slug>/. */
   cover: string;
   /** Cantidad de fotos en public/assets/obras/<slug>/ (01.webp, 02.webp, ...). */
@@ -17,12 +18,10 @@ export type FeaturedObra = {
 
 export const FEATURED_OBRAS: FeaturedObra[] = [
   {
-    slug: 'caps-la-rotonda',
-    name: 'CAPS La Rotonda',
-    place: 'Florencio Varela',
-    year: 2024,
-    cover: '02.webp',
-    photos: 4,
+    slug: 'alcaidia-ituzaingo',
+    name: 'Alcaidía Ituzaingó',
+    cover: '01.webp',
+    photos: 2,
   },
   {
     slug: 'arba-moron',
@@ -55,7 +54,7 @@ export const obraPhoto = (slug: string, file: string) => `/assets/obras/${slug}/
 /**
  * Portfolio de la página Obras: una entrada por carpeta de public/assets/obras/.
  *
- * `name`, `place` y `year` de las obras del brochure salen de datos-cliente.md.
+ * `name`, `place` y `year` de las obras del brochure salen del brochure.
  * Las marcadas `provisional` NO figuran en el brochure: el nombre sale de la
  * carpeta y la categoría es una asignación provisoria. [CONFIRMAR] con el cliente
  * nombre, lugar, año y categoría de cada una.
@@ -164,13 +163,36 @@ export const OBRAS: Obra[] = [
     year: 2016,
     categories: ['restoration'],
     cover: '01.webp',
-    photos: 1,
+    photos: 2,
   },
   // [CONFIRMAR] que la foto "ruta6 - prov de bs as 2003" es el Tramo 6, Secciones I y II (2007) del brochure: el año del archivo (2003) no coincide.
   {
     slug: 'ruta-6',
     name: 'Ruta provincial Nº 6, Tramo 6',
     categories: ['road'],
+    cover: '01.webp',
+    photos: 3,
+  },
+  {
+    slug: 'desagues-pluviales-arroyo-zoologico',
+    name: 'Desagües pluviales Cuenca Arroyo El Zoológico',
+    place: 'La Plata y Berisso',
+    year: 2019,
+    categories: ['hydraulic'],
+    cover: '01.webp',
+    photos: 1,
+  },
+  {
+    slug: 'alcaidia-ituzaingo',
+    name: 'Alcaidía Ituzaingó',
+    categories: ['architecture'],
+    cover: '02.webp',
+    photos: 2,
+  },
+  {
+    slug: 'alcaidia-junin',
+    name: 'Alcaidía Junín',
+    categories: ['architecture'],
     cover: '01.webp',
     photos: 1,
   },

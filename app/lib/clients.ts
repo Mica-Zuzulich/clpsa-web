@@ -1,10 +1,10 @@
 /**
- * Clientes del brochure (pág. 15, ver datos-cliente.md).
+ * Clientes del brochure (pág. 15).
  *
  * LOGOS: para mostrar el logo de un cliente basta con copiar el archivo a
  * public/assets/clientes/<slug>.webp, donde <slug> es el nombre en minúsculas,
- * sin tildes y con guiones (ver `clientSlug`; la lista completa está en
- * clientes-logos.md). Sin archivo se muestra el nombre en texto.
+ * sin tildes y con guiones (ver `clientSlug`).
+ * Sin archivo se muestra el nombre en texto.
  */
 export type Client = {
   name: string;
@@ -68,7 +68,7 @@ export const PRIVATE_CLIENTS: Client[] = [
   { name: 'GAME S.A.' },
   { name: 'Elecsur' },
   // [CONFIRMAR] que las obras de las carpetas "Banco Los Tilos" / "Los Tilos Piso 7 y 8" son para este cliente.
-  { name: 'Los Tilos', obra: 'banco-los-tilos', photo: 'banco-los-tilos/01.webp' },
+  { name: 'Los Tilos', obra: 'banco-los-tilos', photo: 'obra-regus.webp' },
   // [CONFIRMAR] que la obra "Muro TK Pampa Energía" es para este cliente.
   { name: 'Pampa Energía', obra: 'muro-tk-pampa-energia', photo: 'muro-tk-pampa-energia/04.webp' },
   { name: 'Edelap' },

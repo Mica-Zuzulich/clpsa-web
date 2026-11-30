@@ -18,6 +18,8 @@ function ObraCard({
   href: string;
   big?: boolean;
 }) {
+  const detail = [obra.place, obra.year].filter(Boolean).join(' · ');
+
   return (
     <Link
       to={href}
@@ -34,14 +36,16 @@ function ObraCard({
           width={big ? 1600 : 800}
           height={big ? 686 : 600}
           loading="lazy"
-          className="h-full w-full object-cover"
+          className={cn('h-full w-full object-cover', big && 'object-[50%_65%]')}
         />
       </span>
       <span aria-hidden className="photo-overlay absolute inset-0" />
       <span className="absolute inset-x-0 bottom-0 p-6 text-white">
-        <span className="block font-display text-sm font-semibold tracking-wider text-brand-300 uppercase">
-          {obra.place} · {obra.year}
-        </span>
+        {detail ? (
+          <span className="block font-display text-sm font-semibold tracking-wider text-brand-300 uppercase">
+            {detail}
+          </span>
+        ) : null}
         <span
           className={cn(
             'mt-1 block font-display font-extrabold',

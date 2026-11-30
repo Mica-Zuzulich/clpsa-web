@@ -10,12 +10,12 @@ import { m } from '~/paraglide/messages';
 
 // Fotos de public/assets/obras/ de cada servicio en el inicio (el ícono viene de la taxonomía).
 const PHOTOS: Record<CategoryId, string> = {
-  architecture: '/assets/obras/caps-la-rotonda/04.webp',
+  architecture: '/assets/servicios/arquitectura-inicio.webp',
   restoration: '/assets/obras/hotel-provincial/01.webp',
   hydraulic: '/assets/obras/imp-y-eb-monte-hermoso/01.webp',
   road: '/assets/obras/ruta-6/01.webp',
   'public-spaces': '/assets/obras/reserva-el-durazno/04.webp',
-  'real-estate': '/assets/obras/edif-nunez/04.webp',
+  'real-estate': '/assets/servicios/desarrollos-inmobiliarios-edificio.webp',
 };
 
 /** Adelanto del inicio: los 6 servicios con foto, ícono y título (sin descripción) y botón a Servicios. */

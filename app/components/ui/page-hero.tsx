@@ -4,7 +4,7 @@ import { Container } from '~/components/layout/container';
 
 /**
  * Portada común de las páginas internas: foto de obra (distinta en cada
- * página, ver fotos-uso.md), capa azul oscura, línea celeste y título grande,
+ * página), capa azul oscura, línea celeste y título grande,
  * con entrada suave y corte diagonal abajo. Arranca bajo el header fijo.
  */
 export function PageHero({

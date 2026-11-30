@@ -1,9 +1,17 @@
 import { AtSign, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
 import { Container } from '~/components/layout/container';
+import { whatsappHref } from '~/components/layout/social-icons';
 import { PageHero } from '~/components/ui/page-hero';
 import { ContactForm } from '~/components/sections/contact-form';
-import { env, hasContactEmail, hasContactPhone, hasWhatsAppNumber } from '~/lib/env';
+import {
+  contactEmailHref,
+  contactPhoneHref,
+  env,
+  hasContactEmail,
+  hasContactPhone,
+  hasWhatsAppNumber,
+} from '~/lib/env';
 import { m } from '~/paraglide/messages';
 
 const LINK = 'transition-colors hover:text-brand-500';
@@ -43,7 +51,7 @@ export function Contact() {
                 <li className="flex items-center gap-3">
                   <Phone className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
                   <span className="sr-only">{m.contact_phone_label()}: </span>
-                  <a href={`tel:${env.VITE_CONTACT_PHONE.replace(/[^+\d]/g, '')}`} className={LINK}>
+                  <a href={contactPhoneHref} className={LINK}>
                     {env.VITE_CONTACT_PHONE}
                   </a>
                 </li>
@@ -53,7 +61,7 @@ export function Contact() {
                   <MessageCircle className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
                   <span className="sr-only">{m.contact_whatsapp_label()}: </span>
                   <a
-                    href={`https://wa.me/${env.VITE_WHATSAPP_NUMBER}?text=${encodeURIComponent(m.whatsapp_prefill_message())}`}
+                    href={whatsappHref()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={LINK}
@@ -66,7 +74,7 @@ export function Contact() {
                 <li className="flex items-center gap-3">
                   <Mail className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
                   <span className="sr-only">{m.contact_email_label()}: </span>
-                  <a href={`mailto:${env.VITE_CONTACT_EMAIL}`} className={LINK}>
+                  <a href={contactEmailHref} className={LINK}>
                     {env.VITE_CONTACT_EMAIL}
                   </a>
                 </li>

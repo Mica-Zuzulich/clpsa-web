@@ -2,12 +2,18 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 
 import { Container } from '~/components/layout/container';
 import { PageHero } from '~/components/ui/page-hero';
-import { env, hasContactEmail, hasContactPhone } from '~/lib/env';
+import {
+  contactEmailHref,
+  contactPhoneHref,
+  env,
+  hasContactEmail,
+  hasContactPhone,
+} from '~/lib/env';
 import { m } from '~/paraglide/messages';
 
 /**
  * Instalaciones: por ahora solo hay datos confirmados de la dirección y el
- * contacto (datos-cliente.md). Cuando el cliente pase superficie, talleres,
+ * contacto. Cuando el cliente pase superficie, talleres,
  * obrador o depósitos, se suman como fichas nuevas debajo de la dirección.
  */
 export function Facilities() {
@@ -48,16 +54,14 @@ export function Facilities() {
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
                 <span className="sr-only">{m.topbar_phone_label()}: </span>
-                <a href={`tel:${env.VITE_CONTACT_PHONE.replace(/[^+\d]/g, '')}`}>
-                  {env.VITE_CONTACT_PHONE}
-                </a>
+                <a href={contactPhoneHref}>{env.VITE_CONTACT_PHONE}</a>
               </li>
             ) : null}
             {hasContactEmail ? (
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-brand-500" aria-hidden />
                 <span className="sr-only">{m.topbar_email_label()}: </span>
-                <a href={`mailto:${env.VITE_CONTACT_EMAIL}`}>{env.VITE_CONTACT_EMAIL}</a>
+                <a href={contactEmailHref}>{env.VITE_CONTACT_EMAIL}</a>
               </li>
             ) : null}
           </ul>

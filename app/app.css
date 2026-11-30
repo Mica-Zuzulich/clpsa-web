@@ -45,6 +45,9 @@
 
   /* Single-value accent for error states (contact form) — a different hue,
      not part of the ramps above. */
+  /* Verde de marca de WhatsApp (botón flotante). */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1ebe5b;
   --color-danger: #c0533a;
 
   /* Contact form submit button: gradient from flame-400 to brand-500. */

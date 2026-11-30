@@ -1,7 +1,7 @@
 import type { CategoryId } from '~/lib/taxonomy';
 
 /**
- * Antecedentes: selección de obras del brochure (datos-cliente.md), agrupadas
+ * Antecedentes: selección de obras del brochure, agrupadas
  * con la taxonomía única (app/lib/taxonomy.ts). Es un registro escrito: no
  * lleva fotos ni descripciones. `obraSlug` enlaza a la galería de la página
  * Obras (OBRAS en app/lib/obras.ts) cuando esa obra tiene fotos.
@@ -18,6 +18,13 @@ export type TrackRecordEntry = {
 
 export const TRACK_RECORD: TrackRecordEntry[] = [
   // --- Arquitectura ---
+  {
+    name: 'Alcaidía Ituzaingó',
+    year: 2003,
+    category: 'architecture',
+    obraSlug: 'alcaidia-ituzaingo',
+  },
+  { name: 'Alcaidía Junín', year: 2006, category: 'architecture', obraSlug: 'alcaidia-junin' },
   {
     name: 'CAPS La Rotonda',
     place: 'Florencio Varela',
@@ -44,7 +51,12 @@ export const TRACK_RECORD: TrackRecordEntry[] = [
     year: 2019,
     category: 'architecture',
   },
-  { name: 'Hospital Cetrángolo', place: 'Florida, Buenos Aires', category: 'architecture' },
+  {
+    name: 'Hospital Cetrángolo',
+    place: 'Florida, Buenos Aires',
+    year: 2018,
+    category: 'architecture',
+  },
   {
     name: 'Resonador Hospital Belgrano',
     place: 'General San Martín',
@@ -110,7 +122,12 @@ export const TRACK_RECORD: TrackRecordEntry[] = [
     category: 'hydraulic',
     obraSlug: 'rsc-las-heras',
   },
-  { name: 'Desagües pluviales Cuenca Zoológico', year: 2019, category: 'hydraulic' },
+  {
+    name: 'Desagües pluviales Cuenca Zoológico',
+    year: 2019,
+    category: 'hydraulic',
+    obraSlug: 'desagues-pluviales-arroyo-zoologico',
+  },
   {
     name: 'Limpieza y adecuación Las Marianas y alcantarillas de hormigón',
     year: 2005,

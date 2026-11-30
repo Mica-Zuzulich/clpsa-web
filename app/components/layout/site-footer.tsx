@@ -5,7 +5,13 @@ import { Container } from '~/components/layout/container';
 import { Logo } from '~/components/layout/logo';
 import { NAV_ITEMS } from '~/components/layout/nav-items';
 import { SocialIcons } from '~/components/layout/social-icons';
-import { env, hasContactEmail, hasContactPhone } from '~/lib/env';
+import {
+  contactEmailHref,
+  contactPhoneHref,
+  env,
+  hasContactEmail,
+  hasContactPhone,
+} from '~/lib/env';
 import { localeFromPathname, localizePath } from '~/lib/i18n/runtime';
 import { m } from '~/paraglide/messages';
 
@@ -32,7 +38,7 @@ export function SiteFooter() {
               {hasContactPhone ? (
                 <li className="flex items-center gap-2">
                   <Phone className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
-                  <a href={`tel:${env.VITE_CONTACT_PHONE.replace(/[^+\d]/g, '')}`} className={LINK}>
+                  <a href={contactPhoneHref} className={LINK}>
                     {env.VITE_CONTACT_PHONE}
                   </a>
                 </li>
@@ -40,7 +46,7 @@ export function SiteFooter() {
               {hasContactEmail ? (
                 <li className="flex items-center gap-2">
                   <Mail className="h-4 w-4 shrink-0 text-brand-500" aria-hidden />
-                  <a href={`mailto:${env.VITE_CONTACT_EMAIL}`} className={LINK}>
+                  <a href={contactEmailHref} className={LINK}>
                     {env.VITE_CONTACT_EMAIL}
                   </a>
                 </li>
@@ -73,7 +79,7 @@ export function SiteFooter() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="max-w-7xl py-6 text-center text-xs leading-relaxed text-white/60">
+        <Container className="max-w-7xl pt-6 pb-24 text-center sm:py-6 text-xs leading-relaxed text-white/60">
           <p>
             &copy; {new Date().getFullYear()} {m.site_name()} — {m.footer_copyright()}
           </p>

@@ -5,5 +5,13 @@ build
 !.env.example
 .react-router
 imagenesReferencia
-customHttp.yml
-amplify.yml
+
+# Listados internos con datos contractuales: no versionar
+*.xlsx
+
+# Cuarentena de archivos fuera del build (no versionar)
+_referencia_no_usada/
+
+# Archivos de entrega y fotos sueltas (no versionar)
+*.zip
+WhatsApp Image*

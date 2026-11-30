@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 
 import { Container } from '~/components/layout/container';
+import { FullWorksList } from '~/components/sections/full-works-list';
 import { Reveal } from '~/components/ui/reveal';
 import { PageHero } from '~/components/ui/page-hero';
 import { localeFromPathname, localizePath } from '~/lib/i18n/runtime';
@@ -14,16 +15,18 @@ type Filter = 'all' | CategoryId;
 
 function Row({ entry, workPath }: { entry: TrackRecordEntry; workPath: string }) {
   return (
-    <li className="group grid grid-cols-[4.75rem_1fr] transition-colors hover:bg-ink-50 sm:grid-cols-[8rem_1fr]">
+    <li className="group grid grid-cols-[5.5rem_1fr] transition-colors hover:bg-ink-50 sm:grid-cols-[8rem_1fr]">
       <p
         className={cn(
-          'py-5 pr-4 text-right font-display leading-none font-extrabold sm:py-6 sm:pr-6',
-          entry.year ? 'text-3xl text-brand-500 sm:text-5xl' : 'text-3xl text-brand-500/40'
+          'py-5 pr-5 text-right font-display leading-none font-extrabold sm:py-6 sm:pr-8',
+          entry.year
+            ? 'text-2xl text-brand-500 sm:text-5xl'
+            : 'text-2xl text-brand-500/40 sm:text-3xl'
         )}
       >
         {entry.year ?? <span aria-hidden>—</span>}
       </p>
-      <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-l-2 border-brand-500/30 py-5 pl-6 transition-colors group-hover:border-brand-500 sm:py-6 sm:pl-8">
+      <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-l-2 border-brand-500/30 py-5 pl-5 transition-colors group-hover:border-brand-500 sm:py-6 sm:pl-8">
         <span
           aria-hidden
           className="absolute top-7 -left-[7px] h-3 w-3 rotate-45 bg-brand-500 transition-transform group-hover:scale-125 sm:top-8"
@@ -144,6 +147,8 @@ export function TrackRecord() {
           </div>
         </Container>
       </section>
+
+      <FullWorksList />
     </>
   );
 }

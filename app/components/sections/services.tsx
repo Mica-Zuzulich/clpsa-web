@@ -1,5 +1,3 @@
-import { Route } from 'lucide-react';
-
 import { Container } from '~/components/layout/container';
 import { PageHero } from '~/components/ui/page-hero';
 import { Reveal } from '~/components/ui/reveal';
@@ -7,14 +5,14 @@ import { CATEGORIES, type CategoryId } from '~/lib/taxonomy';
 import { cn } from '~/lib/utils';
 import { m } from '~/paraglide/messages';
 
-// Fotos de public/assets/obras/ de cada servicio (ver fotos-uso.md). Ingeniería
-// vial no tiene foto propia libre (la única, ruta-6, ya está en el inicio): lleva un panel con ícono.
+// Foto de cada servicio. Ingeniería vial usa la misma de la tarjeta del inicio.
 const PHOTOS: Partial<Record<CategoryId, string>> = {
-  architecture: '/assets/obras/hosp-tetamanti/02.webp',
+  architecture: '/assets/servicios/arquitectura-obra-1.webp',
   restoration: '/assets/obras/instituto-unzue/01.webp',
+  road: '/assets/obras/ruta-6/01.webp',
   hydraulic: '/assets/obras/imp-y-eb-monte-hermoso/03.webp',
   'public-spaces': '/assets/obras/reserva-el-durazno/02.webp',
-  'real-estate': '/assets/obras/edif-nunez/03.webp',
+  'real-estate': '/assets/servicios/desarrollos-inmobiliarios-camion.webp',
 };
 
 /**
@@ -53,7 +51,7 @@ export function Services() {
                 )}
               >
                 <Reveal>
-                  {photo ? (
+                  {photo && (
                     <img
                       src={photo}
                       alt=""
@@ -62,13 +60,6 @@ export function Services() {
                       loading="lazy"
                       className="aspect-[4/3] w-full object-cover"
                     />
-                  ) : (
-                    <div
-                      aria-hidden
-                      className="flex aspect-[4/3] w-full items-center justify-center bg-brand-950"
-                    >
-                      <Route className="h-24 w-24 text-brand-500" strokeWidth={1} />
-                    </div>
                   )}
                 </Reveal>
                 <Reveal delay={0.1}>

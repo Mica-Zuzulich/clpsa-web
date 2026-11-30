@@ -75,16 +75,9 @@ export const hasContactEmail = env.VITE_CONTACT_EMAIL !== EMAIL_PLACEHOLDER;
 export const hasContactPhone = env.VITE_CONTACT_PHONE !== PHONE_PLACEHOLDER;
 export const hasWhatsAppNumber = env.VITE_WHATSAPP_NUMBER !== PHONE_PLACEHOLDER;
 
+/** Enlaces `tel:` y `mailto:` derivados de la configuración (un solo lugar para todos los componentes). */
+export const contactPhoneHref = `tel:${env.VITE_CONTACT_PHONE.replace(/[^+\d]/g, '')}`;
+export const contactEmailHref = `mailto:${env.VITE_CONTACT_EMAIL}`;
+
 /** Absolute site origin, trailing slash removed. */
 export const siteUrl = env.VITE_SITE_URL;
-
-/** Marcador hasta configurar el servicio que recibe el formulario de contacto. */
-export const FORM_URL_PLACEHOLDER = '[URL_FORMULARIO]';
-
-/**
- * Endpoint que recibe el formulario de contacto (POST JSON). Se configura con
- * VITE_FORM_URL; mientras no esté definida queda el marcador y el formulario
- * NO envía nada (ver contact-form.tsx).
- */
-export const contactEndpoint: string =
-  (import.meta.env.VITE_FORM_URL as string | undefined)?.trim() || FORM_URL_PLACEHOLDER;

@@ -23,15 +23,15 @@ export function HomeAbout() {
       <Container className="grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal className="order-2 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:order-1 lg:grid-cols-1 lg:gap-6">
           <img
-            src={`${BASE}/obra-edificio-800.webp`}
-            srcSet={`${BASE}/obra-edificio-800.webp 800w, ${BASE}/obra-edificio-1280.webp 1280w`}
+            src={`${BASE}/obra-pavimentadora-800.webp`}
+            srcSet={`${BASE}/obra-pavimentadora-800.webp 800w, ${BASE}/obra-pavimentadora-1200.webp 1200w`}
             sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw"
-            alt={m.about_photo_building_alt()}
-            width={1280}
-            height={960}
+            alt={m.about_photo_paver_alt()}
+            width={1200}
+            height={900}
             loading="lazy"
             decoding="async"
-            className={`${FRAME} object-[25%_50%]`}
+            className={`${FRAME} object-[45%_50%]`}
           />
           <img
             src={`${BASE}/obra-planta-640.webp`}
